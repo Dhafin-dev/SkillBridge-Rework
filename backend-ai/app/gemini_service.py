@@ -94,46 +94,85 @@ def calculate_heuristic_fallback(student: StudentProfilePayload, project: Projec
         missing_skills=missing,
         recommendation=rec,
         recommendedNextSteps=next_steps,
-        modelUsed=f"{settings.gemini_model} (fallback)"
+        modelUsed=f"{settings.gemini_model} (fallback)",
+        isFallback=True
     )
+
+def _extract_interaction_text(interaction: Any) -> str:
+    text = getattr(interaction, "output_text", None)
+    if isinstance(text, str) and text.strip():
+        return text
+    steps = getattr(interaction, "steps", None) or []
+    for step in reversed(steps):
+        if getattr(step, "type", None) == "model_output":
+            content = getattr(step, "content", None) or []
+            parts = [getattr(c, "text", "") for c in content if getattr(c, "text", None)]
+            joined = "".join(parts)
+            if joined.strip():
+                return joined
+    return ""
+
+def _parse_json_response(raw_text: str) -> Dict[str, Any]:
+    cleaned = (raw_text or "").replace("```json", "").replace("```", "").strip()
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end > start:
+        cleaned = cleaned[start:end + 1]
+    return json.loads(cleaned)
+
+def call_gemini_prompt(prompt: str) -> tuple[str, str, str]:
+    api_key = settings.gemini_api_key
+    if not api_key or api_key == "your_gemini_api_key_here":
+        raise RuntimeError("GEMINI_API_KEY tidak dikonfigurasi")
+
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client(api_key=api_key)
+    primary = settings.gemini_model or "gemini-3.8-flash"
+    fallback = settings.gemini_fallback_model or "gemini-3.5-flash-lite"
+    candidates = [primary] + ([fallback] if fallback and fallback != primary else [])
+    errors: List[str] = []
+
+    for model_name in candidates:
+        try:
+            interaction = client.interactions.create(model=model_name, input=prompt)
+            raw_text = _extract_interaction_text(interaction)
+            if raw_text.strip():
+                return raw_text, model_name, "interactions"
+        except Exception as exc_interact:
+            errors.append(f"{model_name}[interactions]: {exc_interact}")
+
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(response_mime_type="application/json")
+            )
+            raw_text = response.text or ""
+            if raw_text.strip():
+                return raw_text, model_name, "generate_content"
+        except Exception as exc_gen:
+            errors.append(f"{model_name}[generate_content]: {exc_gen}")
+
+    raise RuntimeError(" | ".join(errors) if errors else "Semua model Gemini gagal merespons")
 
 async def evaluate_match(student: StudentProfilePayload, project: ProjectDetailsPayload) -> AIMatchResponse:
     api_key = settings.gemini_api_key
-    model_name = settings.gemini_model or "gemini-3.8-flash"
-
     matched, missing = extract_skill_overlap(student, project)
 
     if not api_key or api_key == "your_gemini_api_key_here":
         logger.info("GEMINI_API_KEY tidak dikonfigurasi, menggunakan fallback cerdas.")
-        return calculate_heuristic_fallback(student, project)
+        res = calculate_heuristic_fallback(student, project)
+        res.fallbackReason = "GEMINI_API_KEY not configured"
+        return res
 
     try:
-        from google import genai
-
-        client = genai.Client(api_key=api_key)
         prompt = build_prompt(student, project)
-        raw_text = ""
+        raw_text, model_used, _ = call_gemini_prompt(prompt)
+        data = _parse_json_response(raw_text)
 
-        # 1. Coba menggunakan client.interactions.create (Gemini 3.8 Flash Interactions API)
-        try:
-            interaction = client.interactions.create(
-                model=model_name,
-                input=prompt
-            )
-            raw_text = interaction.output_text or ""
-        except Exception as e_interact:
-            logger.debug(f"Interactions API fallback ke generate_content: {e_interact}")
-            # 2. Fallback ke client.models.generate_content
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt
-            )
-            raw_text = response.text or ""
-
-        clean_json = raw_text.replace("```json", "").replace("```", "").strip()
-        data = json.loads(clean_json)
-
-        score = int(data.get("matchPercent", 88))
+        score = min(max(int(data.get("matchPercent", 88)), 30), 99)
         rationale = str(data.get("rationale", "Kandidat memiliki kompetensi yang selaras dengan sasaran proyek UMKM."))
         next_steps = list(data.get("recommendedNextSteps", [
             "Jadwalkan alignment call melalui chat.",
@@ -152,11 +191,14 @@ async def evaluate_match(student: StudentProfilePayload, project: ProjectDetails
             missing_skills=missing,
             recommendation=rec,
             recommendedNextSteps=next_steps,
-            modelUsed=model_name
+            modelUsed=model_used,
+            isFallback=False
         )
     except Exception as exc:
         logger.warning(f"Gagal memanggil Gemini API ({exc}), mengalihkan ke kalkulasi fallback.")
-        return calculate_heuristic_fallback(student, project)
+        res = calculate_heuristic_fallback(student, project)
+        res.fallbackReason = str(exc)
+        return res
 
 def build_brief_prompt(req: AIBriefSynthesizeRequest) -> str:
     return f"""Anda adalah Konsultan Proyek dan Product Manager berpengalaman untuk SkillBridge, platform kolaborasi industri UMKM dan talenta mahasiswa di Indonesia.
@@ -253,40 +295,23 @@ def calculate_brief_fallback(req: AIBriefSynthesizeRequest) -> AIBriefSynthesize
         deliverables=deliverables,
         timeline_weeks=4,
         estimated_stipend=stipend,
-        modelUsed=f"{settings.gemini_model} (fallback)"
+        modelUsed=f"{settings.gemini_model} (fallback)",
+        isFallback=True
     )
 
 async def synthesize_project_brief(req: AIBriefSynthesizeRequest) -> AIBriefSynthesizeResponse:
     api_key = settings.gemini_api_key
-    model_name = settings.gemini_model or "gemini-3.8-flash"
 
     if not api_key or api_key == "your_gemini_api_key_here":
         logger.info("GEMINI_API_KEY tidak dikonfigurasi, menggunakan fallback brief cerdas.")
-        return calculate_brief_fallback(req)
+        res = calculate_brief_fallback(req)
+        res.fallbackReason = "GEMINI_API_KEY not configured"
+        return res
 
     try:
-        from google import genai
-
-        client = genai.Client(api_key=api_key)
         prompt = build_brief_prompt(req)
-        raw_text = ""
-
-        try:
-            interaction = client.interactions.create(
-                model=model_name,
-                input=prompt
-            )
-            raw_text = interaction.output_text or ""
-        except Exception as e_interact:
-            logger.debug(f"Interactions API fallback ke generate_content: {e_interact}")
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt
-            )
-            raw_text = response.text or ""
-
-        clean_json = raw_text.replace("```json", "").replace("```", "").strip()
-        data = json.loads(clean_json)
+        raw_text, model_used, _ = call_gemini_prompt(prompt)
+        data = _parse_json_response(raw_text)
 
         return AIBriefSynthesizeResponse(
             title=str(data.get("title", f"Proyek Transformasi Digital {req.business_name}")),
@@ -296,8 +321,11 @@ async def synthesize_project_brief(req: AIBriefSynthesizeRequest) -> AIBriefSynt
             deliverables=list(data.get("deliverables", ["Deliverable Utama", "Dokumentasi Final"])),
             timeline_weeks=int(data.get("timeline_weeks", 4)),
             estimated_stipend=int(data.get("estimated_stipend", 2500000)),
-            modelUsed=model_name
+            modelUsed=model_used,
+            isFallback=False
         )
     except Exception as exc:
         logger.warning(f"Gagal memanggil Gemini API untuk brief ({exc}), mengalihkan ke fallback.")
-        return calculate_brief_fallback(req)
+        res = calculate_brief_fallback(req)
+        res.fallbackReason = str(exc)
+        return res

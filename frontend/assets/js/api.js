@@ -4,8 +4,12 @@
  */
 
 (function () {
-  const host = (window.location && window.location.hostname) ? window.location.hostname : '127.0.0.1';
-  const API_BASE = window.AI_API_BASE || `http://${host}:8000`;
+  const host = (window.location && window.location.hostname) ? window.location.hostname : '';
+  const isLocal = !host || host === 'localhost' || host === '127.0.0.1';
+  const configuredBase = (window.AI_API_BASE !== undefined)
+    ? window.AI_API_BASE
+    : (window.SB_CONFIG && window.SB_CONFIG.aiApiBase !== undefined ? window.SB_CONFIG.aiApiBase : null);
+  const API_BASE = (configuredBase !== null) ? configuredBase : (isLocal ? 'http://127.0.0.1:8000' : '');
 
   const ApiClient = {
     async checkHealth() {
@@ -47,7 +51,7 @@
               required_skills: project.required_skills || project.tags || []
             }
           }),
-          signal: AbortSignal.timeout(10000)
+          signal: AbortSignal.timeout(20000)
         });
 
         if (!response.ok) {
@@ -58,6 +62,9 @@
         console.group('[SkillBridge AI API Response]');
         console.info('✅ Respons Diterima (Status 200 OK):', data);
         console.info('⚡ Model Digunakan:', data.modelUsed);
+        if (data.isFallback) {
+          console.warn('⚠️ Mode Fallback Aktif:', data.fallbackReason || 'Gemini API tidak tersedia');
+        }
         console.groupEnd();
 
         const score = data.match_score !== undefined ? data.match_score : (data.matchPercent !== undefined ? data.matchPercent : 85);
@@ -135,7 +142,7 @@
             problem_statement: briefInput.problem_statement || 'Optimalisasi operasional',
             budget_range: briefInput.budget_range || 'Rp 2.000.000 - Rp 3.000.000'
           }),
-          signal: AbortSignal.timeout(12000)
+          signal: AbortSignal.timeout(20000)
         });
 
         if (!response.ok) {
@@ -143,6 +150,9 @@
         }
 
         const data = await response.json();
+        if (data.isFallback) {
+          console.warn('⚠️ Brief Fallback Aktif:', data.fallbackReason || 'Gemini API tidak tersedia');
+        }
         return data;
       } catch (err) {
         console.warn('Backend AI brief synthesis failed, using client fallback:', err);

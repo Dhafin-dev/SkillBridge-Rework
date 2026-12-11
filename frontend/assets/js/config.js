@@ -2,14 +2,18 @@
 (function () {
   "use strict";
 
+  const host = (typeof window !== "undefined" && window.location) ? window.location.hostname : "";
+  const isLocal = !host || host === "localhost" || host === "127.0.0.1";
+
   window.SB_CONFIG = {
     url: "https://rilvuojlzazgvrbxbcna.supabase.co",
 
     anonKey: "sb_publishable_j_c8_VnRpNNfG_fo8EAPLQ_D9zNSJVQ",
 
-    aiApiBase: "http://127.0.0.1:8000/api/v1",
+    // Same-origin serverless API on Vercel; local FastAPI server during local dev
+    aiApiBase: isLocal ? "http://127.0.0.1:8000" : "",
 
-    mode: "development",
+    mode: isLocal ? "development" : "production",
 
     isConfigured() {
       return (

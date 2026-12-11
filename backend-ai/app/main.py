@@ -11,7 +11,7 @@ from .schemas import (
     AIBriefSynthesizeRequest,
     AIBriefSynthesizeResponse
 )
-from .gemini_service import evaluate_match, synthesize_project_brief
+from .gemini_service import evaluate_match, synthesize_project_brief, call_gemini_prompt
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("skillbridge.main")
@@ -42,11 +42,26 @@ def root():
 
 @app.get("/health", response_model=HealthResponse, tags=["Health"])
 @app.get("/api/health", response_model=HealthResponse, tags=["Health"])
-def health_check():
+def health_check(probe: bool = False):
+    configured = bool(settings.gemini_api_key and settings.gemini_api_key != "your_gemini_api_key_here")
+    probe_result = None
+    if probe:
+        if not configured:
+            probe_result = {"ok": False, "error": "GEMINI_API_KEY not configured"}
+        else:
+            try:
+                text, model_used, api_mode = call_gemini_prompt('Reply with JSON: {"ok": true}')
+                probe_result = {"ok": True, "modelUsed": model_used, "apiMode": api_mode, "sample": text.strip()[:60]}
+            except Exception as exc:
+                probe_result = {"ok": False, "error": str(exc)}
+
     return HealthResponse(
         status="ok",
         service="SkillBridge AI Engine",
-        model=settings.gemini_model
+        model=settings.gemini_model,
+        fallbackModel=settings.gemini_fallback_model,
+        gemini_configured=configured,
+        probe=probe_result
     )
 
 @app.post("/api/ai-match", response_model=AIMatchResponse, tags=["AI Matchmaking"])

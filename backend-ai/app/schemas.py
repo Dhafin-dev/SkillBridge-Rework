@@ -35,11 +35,16 @@ class AIMatchResponse(BaseModel):
     recommendation: str = "Direkomendasikan"
     recommendedNextSteps: List[str] = Field(default_factory=list)
     modelUsed: str = "gemini-3.8-flash"
+    isFallback: bool = False
+    fallbackReason: Optional[str] = None
 
 class HealthResponse(BaseModel):
     status: str
     service: str
     model: str
+    fallbackModel: Optional[str] = None
+    gemini_configured: bool = False
+    probe: Optional[dict] = None
 
 class AIBriefSynthesizeRequest(BaseModel):
     business_name: str = Field(..., description="Nama UMKM atau bisnis")
@@ -57,3 +62,5 @@ class AIBriefSynthesizeResponse(BaseModel):
     timeline_weeks: int = Field(default=4, description="Estimasi durasi pengerjaan dalam minggu")
     estimated_stipend: int = Field(default=2500000, description="Rekomendasi nominal uang saku mahasiswa (IDR)")
     modelUsed: str = Field(default="gemini-3.8-flash", description="Model AI yang digunakan")
+    isFallback: bool = False
+    fallbackReason: Optional[str] = None
