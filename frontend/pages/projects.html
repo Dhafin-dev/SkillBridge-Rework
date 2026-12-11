@@ -1,48 +1,119 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jelajahi proyek UMKM yang sedang membuka lamaran di Marketplace SkillBridge. Lihat detail proyek sebelum login untuk melamar.">
   <title>Marketplace — SkillBridge</title>
 
+  <link rel="icon" type="image/svg+xml" href="../assets/img/skillbridge-mark.svg">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/components.css">
 
   <style>
-    .market-page-title {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin: 0 0 8px;
+    .market-hero {
+      padding: 4rem 1rem 3.25rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 10%, rgba(37, 99, 235, 0.09) 0%, rgba(59, 130, 246, 0.03) 45%, transparent 72%), #FFFFFF;
+      border-bottom: 1px solid #F1F5F9;
     }
 
-    .market-page-subtitle {
-      color: #64748b;
-      font-size: 14px;
-      margin: 0 0 27px;
+    .market-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 1rem;
+      background: #EFF6FF;
+      border: 1px solid #DBEAFE;
+      border-radius: 999px;
+      color: #2563EB;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .market-hero h1 {
+      max-width: 780px;
+      margin: 0 auto 0.9rem;
+      color: #0F172A;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .market-hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: #64748B;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .market-shell {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
+    .market-role-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 1rem;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.25rem;
+      color: #334155;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .market-role-note svg {
+      flex-shrink: 0;
+      color: #2563EB;
+      margin-top: 0.15rem;
+    }
+
+    .market-role-note a {
+      color: #2563EB;
+      font-weight: 700;
     }
 
     .market-filter-card {
-      background: white;
-      border: 1px solid #e2e8f0;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
       border-radius: 18px;
       padding: 17px;
       display: flex;
       align-items: center;
       gap: 15px;
-      margin-bottom: 25px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.02);
     }
 
     .market-search-input,
     .market-category-select {
       padding: 13px 15px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #E2E8F0;
       border-radius: 11px;
-      background: #f8fafc;
+      background: #F8FAFC;
       color: #334155;
+      font-family: var(--font-family-base);
       font-size: 13px;
       outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .market-search-input:focus,
+    .market-category-select:focus {
+      background: #FFFFFF;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
     .market-search-input {
@@ -54,12 +125,31 @@
       width: 220px;
     }
 
+    .market-results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+      color: #64748B;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
     .market-project-card {
-      background: white;
-      border: 1px solid #e2e8f0;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
       border-radius: 19px;
       padding: 25px;
       margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .market-project-card:hover {
+      transform: translateY(-2px);
+      border-color: #CBD5E1;
+      box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.16);
     }
 
     .market-card-header {
@@ -80,8 +170,8 @@
     .market-company-avatar {
       width: 51px;
       height: 51px;
-      background: #eff6ff;
-      color: #2563eb;
+      background: #EFF6FF;
+      color: #2563EB;
       border-radius: 14px;
       display: grid;
       place-items: center;
@@ -91,14 +181,14 @@
     }
 
     .company-name-text {
-      color: #64748b;
+      color: #64748B;
       font-size: 12px;
       font-weight: 600;
       margin-bottom: 5px;
     }
 
     .project-title-text {
-      color: #0f172a;
+      color: #0F172A;
       font-size: 19px;
       font-weight: 800;
       line-height: 1.4;
@@ -106,8 +196,8 @@
     }
 
     .project-stipend-badge {
-      background: #eff6ff;
-      color: #2563eb;
+      background: #EFF6FF;
+      color: #2563EB;
       font-size: 13px;
       font-weight: 800;
       border-radius: 10px;
@@ -115,7 +205,7 @@
     }
 
     .market-description {
-      color: #64748b;
+      color: #64748B;
       font-size: 13px;
       line-height: 1.8;
       margin: 0 0 17px;
@@ -131,7 +221,7 @@
     }
 
     .skill-tag-pill {
-      background: #f1f5f9;
+      background: #F1F5F9;
       color: #475569;
       padding: 7px 11px;
       border-radius: 8px;
@@ -143,10 +233,10 @@
       display: flex;
       flex-wrap: wrap;
       gap: 19px;
-      color: #64748b;
+      color: #64748B;
       font-size: 12px;
       padding: 15px 0;
-      border-top: 1px solid #edf2f7;
+      border-top: 1px solid #EDF2F7;
       margin-bottom: 13px;
     }
 
@@ -162,47 +252,72 @@
       border-radius: 11px;
       padding: 13px 20px;
       font-weight: 700;
-      background: #2563eb;
-      color: white;
+      background: #2563EB;
+      color: #FFFFFF;
       text-decoration: none;
       font-size: 13px;
+      transition: background 0.15s ease;
     }
 
     .market-action:hover {
-      background: #1d4ed8;
-      color: white;
+      background: #1D4ED8;
+      color: #FFFFFF;
     }
 
     .market-state {
       text-align: center;
-      background: white;
-      border: 1px solid #e2e8f0;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
       border-radius: 18px;
       padding: 55px 20px;
     }
 
     .market-state h3 {
-      color: #0f172a;
+      color: #0F172A;
       margin: 0 0 12px;
+      font-size: 1.15rem;
     }
 
     .market-state p {
-      color: #64748b;
+      color: #64748B;
       font-size: 13px;
       line-height: 1.7;
+      margin: 0;
     }
 
     .market-error {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #b91c1c;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
       border-radius: 12px;
       padding: 16px;
       margin-bottom: 20px;
       font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .market-skeleton {
+      height: 180px;
+      border-radius: 19px;
+      background: linear-gradient(90deg, #F8FAFC 25%, #F1F5F9 50%, #F8FAFC 75%);
+      background-size: 200% 100%;
+      animation: marketShimmer 1.4s infinite;
+      margin-bottom: 18px;
+    }
+
+    @keyframes marketShimmer {
+      to { background-position: -200% 0; }
     }
 
     @media (max-width: 700px) {
+      .market-hero {
+        padding: 3rem 1rem 2.5rem;
+      }
+
+      .market-shell {
+        padding: 2rem 1rem 3.5rem;
+      }
+
       .market-filter-card {
         flex-direction: column;
         align-items: stretch;
@@ -216,74 +331,153 @@
         padding: 19px;
       }
 
-      .market-page-title {
-        font-size: 26px;
+      .market-card-header {
+        align-items: flex-start;
+      }
+
+      .project-stipend-badge {
+        font-size: 12px;
       }
     }
   </style>
 </head>
 
-<body class="dashboard-body">
+<body class="public-page">
 
-  <div class="dashboard-layout">
-
-    <!-- SIDEBAR -->
-    <aside
-      class="dashboard-sidebar"
-      id="shared-sidebar">
-    </aside>
-
-    <!-- MAIN -->
-    <main class="dashboard-main">
-
-      <header
-        class="dashboard-topbar"
-        id="shared-topbar">
-      </header>
-
-      <div class="dashboard-canvas">
-
-        <h1 class="market-page-title">
-          Make Your Portfolio Now!
-        </h1>
-
-        <p class="market-page-subtitle">
-          Temukan proyek UMKM yang sesuai
-          dengan minat dan keahlianmu.
-        </p>
-
-        <!-- SEARCH & FILTER -->
-        <div class="market-filter-card">
-
-          <input
-            type="search"
-            id="marketSearchInput"
-            class="market-search-input"
-            placeholder="Search projects, companies, or skills..."
-          >
-
-          <select
-            id="marketCategorySelect"
-            class="market-category-select">
-            <option value="all">
-              Semua Kategori
-            </option>
-          </select>
-
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-brand-lockup" aria-label="SkillBridge — Beranda">
+        <div class="nav-brand-logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
         </div>
-
-        <!-- REAL PROJECTS -->
-        <div id="market-projects-container">
-          <div class="market-state">
-            <h3>Loading projects...</h3>
-            <p>Mengambil proyek dari Supabase.</p>
-          </div>
+        <div class="nav-brand-text">
+          <span class="nav-brand-title">SkillBridge</span>
+          <span class="nav-brand-sub">Akademia × UMKM</span>
         </div>
+      </a>
 
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="../index.html#about">Tentang Kami</a></li>
+          <li><a href="projects.html" id="nav-link-market" class="active" aria-current="page">Marketplace</a></li>
+          <li><a href="../index.html#help">Bantuan</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions" id="navbar-auth-actions">
+        <a href="auth/login.html" class="nav-login-btn">Login</a>
+        <a href="auth/register.html" class="nav-register-btn">Daftar</a>
       </div>
-    </main>
+    </div>
+  </header>
 
-  </div>
+  <main class="public-main">
+    <section class="market-hero">
+      <span class="market-eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9h18l-1.5 12h-15L3 9zM2 9l4-6h12l4 6"/>
+        </svg>
+        Marketplace SkillBridge
+      </span>
+      <h1>Temukan Peluang Proyek yang Sesuai</h1>
+      <p>
+        Jelajahi proyek dari UMKM yang sedang membuka lamaran. Lihat detail
+        proyek terlebih dahulu, lalu login sebagai Mahasiswa ketika kamu siap
+        melamar.
+      </p>
+    </section>
+
+    <div class="market-shell">
+      <div id="market-role-note" class="market-role-note" role="status" aria-live="polite">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4M12 8h.01"/>
+        </svg>
+        <span>Memuat informasi akses Marketplace...</span>
+      </div>
+
+      <div class="market-filter-card">
+        <input
+          type="search"
+          id="marketSearchInput"
+          class="market-search-input"
+          placeholder="Cari proyek, UMKM, atau keterampilan..."
+          aria-label="Cari proyek"
+        >
+
+        <select
+          id="marketCategorySelect"
+          class="market-category-select"
+          aria-label="Filter kategori">
+          <option value="all">Semua Kategori</option>
+        </select>
+      </div>
+
+      <div class="market-results-meta">
+        <span id="marketResultsCount">Memuat proyek...</span>
+        <span id="marketAccessLabel"></span>
+      </div>
+
+      <div id="market-projects-container">
+        <div class="market-skeleton"></div>
+        <div class="market-skeleton"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer-grid">
+        <div>
+          <a href="../index.html" class="footer-brand-lockup" aria-label="SkillBridge — Beranda">
+            <div class="nav-brand-logo-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div class="footer-brand-text">
+              <span class="footer-brand-title">SkillBridge</span>
+              <span class="footer-brand-sub">Akademia × UMKM</span>
+            </div>
+          </a>
+          <p class="site-footer-about">
+            Platform kolaborasi yang mempertemukan mahasiswa dan UMKM melalui
+            proyek nyata untuk mengembangkan keterampilan dan pertumbuhan usaha.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="site-footer-links">
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="../index.html#about">Tentang Kami</a></li>
+            <li><a href="projects.html">Marketplace</a></li>
+            <li><a href="../index.html#help">Pusat Bantuan</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Akun</h4>
+          <ul class="site-footer-links">
+            <li><a href="auth/login.html">Login</a></li>
+            <li><a href="auth/register.html?role=student">Daftar sebagai Mahasiswa</a></li>
+            <li><a href="auth/register.html?role=umkm">Daftar sebagai UMKM</a></li>
+            <li><a href="auth/login.html">Lupa Password</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <p>&copy; 2026 SkillBridge. Dibuat untuk kolaborasi mahasiswa dan UMKM.</p>
+        <p>Hubungkan Keahlian, Ciptakan Peluang.</p>
+      </div>
+    </div>
+  </footer>
 
   <!-- DEPENDENCIES -->
   <script src="../assets/vendor/supabase.js"></script>
@@ -291,28 +485,21 @@
   <script src="../assets/js/supabase.js"></script>
   <script src="../assets/js/toast.js"></script>
   <script src="../assets/js/auth.js"></script>
-  <script src="../assets/js/database.js"></script>
-  <script src="../assets/js/settings.js"></script>
-  <script src="../assets/js/layout.js"></script>
 
   <script>
     "use strict";
 
     const db = window.supabaseClient;
 
-    const container = document.getElementById(
-      "market-projects-container"
-    );
-
-    const searchInput = document.getElementById(
-      "marketSearchInput"
-    );
-
-    const categorySelect = document.getElementById(
-      "marketCategorySelect"
-    );
+    const container = document.getElementById("market-projects-container");
+    const searchInput = document.getElementById("marketSearchInput");
+    const categorySelect = document.getElementById("marketCategorySelect");
+    const roleNote = document.getElementById("market-role-note");
+    const resultsCount = document.getElementById("marketResultsCount");
+    const accessLabel = document.getElementById("marketAccessLabel");
 
     let allProjects = [];
+    let currentUser = null;
 
     // ======================================
     // HELPERS
@@ -331,7 +518,7 @@
       const value = Number(amount);
 
       if (!Number.isFinite(value) || value <= 0) {
-        return "Budget tidak dicantumkan";
+        return "Kompensasi tidak dicantumkan";
       }
 
       return "Rp " + value.toLocaleString("id-ID");
@@ -341,9 +528,7 @@
       if (!value) return "Tidak ditentukan";
 
       const date = new Date(
-        String(value).length === 10
-          ? value + "T00:00:00"
-          : value
+        String(value).length === 10 ? value + "T00:00:00" : value
       );
 
       if (Number.isNaN(date.getTime())) {
@@ -357,13 +542,103 @@
       });
     }
 
+    function formatDifficulty(value) {
+      if (!value) return "Tidak ditentukan";
+
+      const labels = {
+        beginner: "Pemula",
+        intermediate: "Menengah",
+        advanced: "Mahir",
+        expert: "Ahli"
+      };
+
+      return labels[String(value).toLowerCase()] || value;
+    }
+
     function showError(error) {
+      console.error("[SkillBridge Marketplace]", error);
+
       container.innerHTML = `
         <div class="market-error">
-          Gagal memuat Marketplace:
-          ${esc(error.message || error)}
+          Marketplace gagal dimuat. Periksa koneksi internet Anda, lalu muat
+          ulang halaman ini.
         </div>
       `;
+      resultsCount.textContent = "Proyek gagal dimuat.";
+    }
+
+    function applyRoleNote() {
+      if (!roleNote) return;
+
+      if (!currentUser) {
+        const loginURL =
+          window.SkillBridgeAuth.getPathTo("login") +
+          "?redirect=" +
+          encodeURIComponent(location.href);
+
+        roleNote.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          <span>
+            Marketplace dapat dijelajahi tanpa login. Untuk melamar proyek,
+            <a href="${loginURL}">login sebagai Mahasiswa</a> atau
+            <a href="auth/register.html?role=student">buat akun Mahasiswa</a>.
+          </span>
+        `;
+        accessLabel.textContent = "Akses publik";
+        return;
+      }
+
+      if (currentUser.role === "student") {
+        roleNote.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <span>
+            Kamu login sebagai <strong>Mahasiswa</strong>. Buka detail proyek
+            untuk melihat persyaratan dan mengirim lamaran.
+            <a href="student/dashboard.html">Kembali ke Dashboard</a>
+          </span>
+        `;
+        accessLabel.textContent = "Akses Mahasiswa";
+        return;
+      }
+
+      if (currentUser.role === "umkm") {
+        roleNote.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <path d="M2 7h20"/>
+          </svg>
+          <span>
+            Kamu login sebagai <strong>UMKM</strong>. Marketplace ini menampilkan
+            proyek publik. Untuk mencari talenta mahasiswa, buka
+            <a href="umkm/talent-search.html">Talent Search</a> atau
+            <a href="umkm/dashboard.html">Dashboard UMKM</a>.
+          </span>
+        `;
+        accessLabel.textContent = "Akses UMKM";
+        return;
+      }
+
+      if (currentUser.role === "admin") {
+        roleNote.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+          </svg>
+          <span>
+            Kamu login sebagai <strong>Admin</strong>. Gunakan
+            <a href="admin/dashboard.html">Dashboard Admin</a> untuk mengelola
+            platform.
+          </span>
+        `;
+        accessLabel.textContent = "Akses Admin";
+      }
     }
 
     // ======================================
@@ -372,42 +647,20 @@
 
     async function loadProjects() {
       container.innerHTML = `
-        <div class="market-state">
-          <h3>Loading projects...</h3>
-          <p>Mengambil data terbaru dari Supabase.</p>
-        </div>
+        <div class="market-skeleton"></div>
+        <div class="market-skeleton"></div>
       `;
 
       try {
         if (!db) {
-          throw new Error(
-            "Supabase client tidak tersedia."
-          );
+          throw new Error("Koneksi Supabase tidak tersedia.");
         }
 
-        if (
-          typeof window.SkillBridgeAuth?.ready ===
-          "function"
-        ) {
-          await window.SkillBridgeAuth.ready();
-        }
-
-        // FIX:
-        // Avatar sekarang dikelola oleh layout.js.
-        // Jangan memakai elemen #market-avatar
-        // karena elemen tersebut sudah tidak ada.
-
-        // Ambil proyek recruiting dari Supabase.
-        const {
-          data: projects,
-          error: projectsError
-        } = await db
+        const { data: projects, error: projectsError } = await db
           .from("projects")
           .select("*")
           .eq("status", "recruiting")
-          .order("created_at", {
-            ascending: false
-          });
+          .order("created_at", { ascending: false });
 
         if (projectsError) {
           throw projectsError;
@@ -415,135 +668,79 @@
 
         allProjects = projects || [];
 
-        // ==================================
-        // LOAD CATEGORIES
-        // ==================================
-
         const categoryIds = [
           ...new Set(
-            allProjects
-              .map(project => project.category_id)
-              .filter(Boolean)
+            allProjects.map(project => project.category_id).filter(Boolean)
           )
         ];
 
         const categoriesById = {};
 
         if (categoryIds.length) {
-          const {
-            data: categories,
-            error: categoryError
-          } = await db
+          const { data: categories, error: categoryError } = await db
             .from("categories")
             .select("id,name")
             .in("id", categoryIds);
 
           if (categoryError) {
-            console.warn(
-              "Could not load categories:",
-              categoryError
-            );
+            console.warn("Kategori tidak dapat dimuat:", categoryError);
           } else {
             (categories || []).forEach(category => {
-              categoriesById[category.id] =
-                category.name;
+              categoriesById[category.id] = category.name;
             });
           }
         }
 
-        // ==================================
-        // LOAD BUSINESS PROFILES
-        // ==================================
-
         const ownerIds = [
           ...new Set(
-            allProjects
-              .map(project => project.owner_id)
-              .filter(Boolean)
+            allProjects.map(project => project.owner_id).filter(Boolean)
           )
         ];
 
         const businessesById = {};
 
         if (ownerIds.length) {
-          const {
-            data: businesses,
-            error: businessError
-          } = await db
+          const { data: businesses, error: businessError } = await db
             .from("public_umkm_profiles")
             .select("user_id,company_name,city")
             .in("user_id", ownerIds);
 
           if (businessError) {
-            console.warn(
-              "Could not load business profiles:",
-              businessError
-            );
+            console.warn("Profil UMKM tidak dapat dimuat:", businessError);
           } else {
             (businesses || []).forEach(business => {
-              businessesById[business.user_id] =
-                business;
+              businessesById[business.user_id] = business;
             });
           }
         }
 
-        // ==================================
-        // ENRICH PROJECT DATA
-        // ==================================
-
         allProjects = allProjects.map(project => ({
           ...project,
-
           category_name:
-            categoriesById[project.category_id] ||
-            "Uncategorized",
-
+            categoriesById[project.category_id] || "Belum dikategorikan",
           business_name:
-            businessesById[project.owner_id]
-              ?.company_name ||
+            businessesById[project.owner_id]?.company_name ||
             "Nama bisnis belum dilengkapi",
-
           business_city:
-            businessesById[project.owner_id]
-              ?.city ||
-            project.location ||
-            null
+            businessesById[project.owner_id]?.city || project.location || null
         }));
 
-        // ==================================
-        // CATEGORY FILTER OPTIONS
-        // ==================================
-
         const categoryNames = [
-          ...new Set(
-            allProjects.map(
-              project => project.category_name
-            )
-          )
+          ...new Set(allProjects.map(project => project.category_name))
         ].filter(Boolean).sort();
 
         categorySelect.innerHTML =
           '<option value="all">Semua Kategori</option>';
 
         categoryNames.forEach(name => {
-          const option = document.createElement(
-            "option"
-          );
-
+          const option = document.createElement("option");
           option.value = name;
           option.textContent = name;
-
           categorySelect.appendChild(option);
         });
 
         renderProjects();
-
       } catch (error) {
-        console.error(
-          "[SkillBridge Marketplace]",
-          error
-        );
-
         showError(error);
       }
     }
@@ -553,10 +750,7 @@
     // ======================================
 
     function renderProjects() {
-      const search = searchInput.value
-        .trim()
-        .toLowerCase();
-
+      const search = searchInput.value.trim().toLowerCase();
       const category = categorySelect.value;
 
       const filtered = allProjects.filter(project => {
@@ -570,19 +764,12 @@
             : [])
         ].join(" ").toLowerCase();
 
-        const matchesSearch =
-          text.includes(search);
-
+        const matchesSearch = text.includes(search);
         const matchesCategory =
-          category === "all" ||
-          project.category_name === category;
+          category === "all" || project.category_name === category;
 
         return matchesSearch && matchesCategory;
       });
-
-      // ==================================
-      // EMPTY STATE
-      // ==================================
 
       if (!filtered.length) {
         container.innerHTML = `
@@ -590,34 +777,33 @@
             <h3>Tidak ada proyek yang ditemukan</h3>
             <p>
               ${allProjects.length === 0
-                ? "Belum ada proyek recruiting yang dapat diakses."
-                : "Coba ubah kata pencarian atau kategori."}
+                ? "Belum ada proyek yang sedang membuka lamaran saat ini."
+                : "Coba ubah kata pencarian atau filter kategori."}
             </p>
           </div>
         `;
-
+        resultsCount.textContent = "0 proyek ditampilkan.";
         return;
       }
 
-      // ==================================
-      // DISPLAY PROJECT CARDS
-      // ==================================
+      resultsCount.textContent =
+        filtered.length + " proyek ditampilkan.";
+
+      const actionLabel =
+        currentUser?.role === "student"
+          ? "Lihat Detail & Lamar"
+          : "Lihat Detail";
 
       container.innerHTML = filtered.map(project => {
-        const skills = Array.isArray(
-          project.required_skills
-        )
+        const skills = Array.isArray(project.required_skills)
           ? project.required_skills
           : [];
 
         const skillsHTML = skills.map(skill => `
-          <span class="skill-tag-pill">
-            ${esc(skill)}
-          </span>
+          <span class="skill-tag-pill">${esc(skill)}</span>
         `).join("");
 
         const name = project.business_name;
-
         const initial =
           name === "Nama bisnis belum dilengkapi"
             ? "U"
@@ -625,116 +811,77 @@
 
         const duration =
           Number(project.duration_weeks) > 0
-            ? `${project.duration_weeks} Minggu`
+            ? `${project.duration_weeks} minggu`
             : "Tidak ditentukan";
-
-        const difficulty =
-          project.difficulty_level ||
-          "Tidak ditentukan";
 
         return `
           <article class="market-project-card">
-
             <div class="market-card-header">
-
               <div class="market-card-company">
-
-                <div class="market-company-avatar">
-                  ${esc(initial)}
-                </div>
-
+                <div class="market-company-avatar">${esc(initial)}</div>
                 <div>
-                  <div class="company-name-text">
-                    ${esc(name)}
-                  </div>
-
-                  <h3 class="project-title-text">
-                    ${esc(project.title)}
-                  </h3>
+                  <div class="company-name-text">${esc(name)}</div>
+                  <h2 class="project-title-text">${esc(project.title)}</h2>
                 </div>
-
               </div>
-
-              <div class="project-stipend-badge">
-                ${esc(formatMoney(project.budget))}
-              </div>
-
+              <div class="project-stipend-badge">${esc(formatMoney(project.budget))}</div>
             </div>
 
-            <p class="market-description">
-              ${esc(project.description)}
-            </p>
+            <p class="market-description">${esc(project.description)}</p>
 
-            <div class="skill-tags-group">
-              ${skillsHTML}
-            </div>
+            ${skillsHTML ? `<div class="skill-tags-group">${skillsHTML}</div>` : ""}
 
             <div class="project-meta-row">
-
-              <span>
-                <strong>Kategori:</strong>
-                ${esc(project.category_name)}
-              </span>
-
-              <span>
-                <strong>Lokasi:</strong>
-                ${esc(
-                  project.location ||
-                  "Tidak dicantumkan"
-                )}
-              </span>
-
-              <span>
-                <strong>Durasi:</strong>
-                ${esc(duration)}
-              </span>
-
-              <span>
-                <strong>Level:</strong>
-                ${esc(difficulty)}
-              </span>
-
-              <span>
-                <strong>Deadline:</strong>
-                ${esc(formatDate(project.deadline))}
-              </span>
-
+              <span><strong>Kategori:</strong> ${esc(project.category_name)}</span>
+              <span><strong>Lokasi:</strong> ${esc(project.location || project.business_city || "Tidak dicantumkan")}</span>
+              <span><strong>Durasi:</strong> ${esc(duration)}</span>
+              <span><strong>Level:</strong> ${esc(formatDifficulty(project.difficulty_level))}</span>
+              <span><strong>Deadline:</strong> ${esc(formatDate(project.deadline))}</span>
             </div>
 
             <a
               href="project-detail.html?id=${encodeURIComponent(project.id)}"
               class="market-action">
-              Lihat Detail & Lamar
+              ${actionLabel}
             </a>
-
           </article>
         `;
       }).join("");
     }
 
     // ======================================
-    // SEARCH EVENTS
+    // INITIALIZATION
     // ======================================
 
-    searchInput.addEventListener(
-      "input",
-      renderProjects
-    );
+    async function initializePage() {
+      try {
+        if (window.SkillBridgeAuth?.ready) {
+          await window.SkillBridgeAuth.ready();
+          currentUser = window.SkillBridgeAuth.getUser();
+        }
+      } catch (error) {
+        console.warn("[SkillBridge Marketplace Auth]", error);
+      }
 
-    categorySelect.addEventListener(
-      "change",
-      renderProjects
-    );
+      applyRoleNote();
 
-    // ======================================
-    // INITIAL LOAD
-    // ======================================
+      const requestedSearch = new URLSearchParams(location.search).get("search");
 
-    document.addEventListener(
-      "DOMContentLoaded",
-      loadProjects
-    );
+      if (requestedSearch) {
+        searchInput.value = requestedSearch;
+      }
+
+      await loadProjects();
+    }
+
+    searchInput.addEventListener("input", renderProjects);
+    categorySelect.addEventListener("change", renderProjects);
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initializePage, { once: true });
+    } else {
+      initializePage();
+    }
   </script>
-
 </body>
 </html>

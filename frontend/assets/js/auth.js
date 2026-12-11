@@ -71,19 +71,31 @@ if (typeof window.escapeHtml !== "function") {
     const message = String(error?.message || error || "");
 
     if (/invalid login credentials/i.test(message)) {
-      return "Email atau password salah.";
+      return "Email atau password tidak sesuai.";
     }
 
     if (/email not confirmed/i.test(message)) {
-      return "Email belum dikonfirmasi. Periksa inbox kamu.";
+      return "Email belum dikonfirmasi. Periksa inbox Anda.";
     }
 
-    if (/already registered/i.test(message)) {
-      return "Email sudah terdaftar.";
+    if (/already registered|user already exists/i.test(message)) {
+      return "Email sudah terdaftar. Silakan login atau gunakan email lain.";
     }
 
     if (/rate limit|too many requests/i.test(message)) {
-      return "Terlalu banyak percobaan. Coba lagi nanti.";
+      return "Terlalu banyak percobaan. Coba lagi beberapa saat lagi.";
+    }
+
+    if (/weak password|password should be/i.test(message)) {
+      return "Password terlalu lemah. Gunakan minimal 8 karakter.";
+    }
+
+    if (/same password/i.test(message)) {
+      return "Password baru harus berbeda dari password sebelumnya.";
+    }
+
+    if (/expired|invalid.*token|token.*invalid/i.test(message)) {
+      return "Tautan pemulihan tidak valid atau sudah kedaluwarsa.";
     }
 
     return message || "Terjadi kesalahan autentikasi.";
@@ -218,6 +230,7 @@ if (typeof window.escapeHtml !== "function") {
     const paths = {
       login: "auth/login.html",
       register: "auth/register.html",
+      reset_password: "auth/reset-password.html",
       projects: "projects.html",
       student_dashboard: "student/dashboard.html",
       umkm_dashboard: "umkm/dashboard.html",
@@ -417,7 +430,7 @@ if (typeof window.escapeHtml !== "function") {
         "skillbridge_user"
       ].forEach(key => localStorage.removeItem(key));
 
-      window.location.replace(getPathTo("login"));
+      window.location.replace(getPathTo("login") + "?logout=1");
 
       return true;
     },
@@ -438,7 +451,7 @@ if (typeof window.escapeHtml !== "function") {
       }
 
       const redirectTo = new URL(
-        getPathTo("login"),
+        getPathTo("reset_password"),
         location.href
       ).href;
 
@@ -451,6 +464,28 @@ if (typeof window.escapeHtml !== "function") {
       if (error) throw new Error(friendlyError(error));
 
       return true;
+    },
+
+    // ---------------------------------------
+    // UPDATE PASSWORD (RESET PASSWORD)
+    // ---------------------------------------
+
+    async updatePassword(newPassword) {
+      const supabase = ensureClient();
+
+      const password = String(newPassword || "");
+
+      if (password.length < 8) {
+        throw new Error("Password baru minimal 8 karakter.");
+      }
+
+      const { data, error } = await supabase.auth.updateUser({
+        password
+      });
+
+      if (error) throw new Error(friendlyError(error));
+
+      return data.user;
     },
 
     // ---------------------------------------
@@ -658,7 +693,7 @@ if (typeof window.escapeHtml !== "function") {
           <a href="${getPathTo("login")}"
              class="nav-login-btn">Login</a>
           <a href="${getPathTo("register")}"
-             class="nav-register-btn">Register</a>
+             class="nav-register-btn">Daftar</a>
         `;
 
         return;
