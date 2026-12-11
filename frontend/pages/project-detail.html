@@ -1,15 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project Details — SkillBridge</title>
+  <meta name="description" content="Lihat detail proyek UMKM di SkillBridge, termasuk keterampilan yang dibutuhkan, kompensasi, dan cara melamar.">
+  <title>Detail Proyek — SkillBridge</title>
 
+  <link rel="icon" type="image/svg+xml" href="../assets/img/skillbridge-mark.svg">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/components.css">
 
   <style>
+    .detail-public-main {
+      flex: 1 0 auto;
+      background: #F8FAFC;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
     .project-detail-wrap {
       max-width: 1200px;
       margin: 0 auto;
@@ -443,71 +450,69 @@
   </style>
 </head>
 
-<body class="dashboard-body">
+<body class="public-page">
 
-  <div class="dashboard-layout">
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-brand-lockup" aria-label="SkillBridge — Beranda">
+        <div class="nav-brand-logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="nav-brand-text">
+          <span class="nav-brand-title">SkillBridge</span>
+          <span class="nav-brand-sub">Akademia × UMKM</span>
+        </div>
+      </a>
 
-    <!-- SHARED SIDEBAR -->
-    <aside
-      class="dashboard-sidebar"
-      id="shared-sidebar">
-    </aside>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="../index.html#about">Tentang Kami</a></li>
+          <li><a href="projects.html" id="nav-link-market">Marketplace</a></li>
+          <li><a href="../index.html#help">Bantuan</a></li>
+        </ul>
+      </nav>
 
-    <!-- MAIN CONTENT -->
-    <main class="dashboard-main">
+      <div class="nav-actions" id="navbar-auth-actions">
+        <a href="auth/login.html" class="nav-login-btn">Login</a>
+        <a href="auth/register.html" class="nav-register-btn">Daftar</a>
+      </div>
+    </div>
+  </header>
 
-      <!-- SHARED TOPBAR -->
-      <header
-        class="dashboard-topbar"
-        id="shared-topbar">
-      </header>
+  <main class="public-main detail-public-main">
+    <div class="project-detail-wrap">
 
-      <div class="dashboard-canvas">
+      <a href="projects.html" class="detail-back">
+        ← Kembali ke Marketplace
+      </a>
 
-        <div class="project-detail-wrap">
+      <div id="detail-message" class="detail-message" role="alert"></div>
 
-          <a href="projects.html" class="detail-back">
-            ← Back to Marketplace
-          </a>
+      <div class="detail-heading">
+        <span style="color:#2563eb;font-size:11px;font-weight:800;letter-spacing:1px;">
+          PELUANG PROYEK
+        </span>
 
-          <div
-            id="detail-message"
-            class="detail-message"
-            role="alert">
-          </div>
+        <h1 id="detail-title">Memuat proyek...</h1>
 
-          <div class="detail-heading">
-            <span style="
-              color:#2563eb;
-              font-size:11px;
-              font-weight:800;
-              letter-spacing:1px;">
-              PROJECT OPPORTUNITY
-            </span>
+        <p>
+          Lihat detail proyek, persyaratan, dan peluang kolaborasi bersama UMKM.
+        </p>
+      </div>
 
-            <h1 id="detail-title">Memuat proyek...</h1>
+      <!-- APPLICATION STATUS -->
+      <div id="application-status-box" class="application-status-box">
+        <strong id="application-status-title">Lamaran Terkirim</strong>
+        <p id="application-status-description">
+          Lamaran Anda telah dikirim.
+        </p>
+      </div>
 
-            <p>
-              Explore project details, requirements,
-              and collaboration opportunities.
-            </p>
-          </div>
-
-          <!-- APPLICATION STATUS -->
-          <div
-            id="application-status-box"
-            class="application-status-box">
-
-            <strong id="application-status-title">
-              Application Submitted
-            </strong>
-
-            <p id="application-status-description">
-              Your application has been submitted.
-            </p>
-          </div>
-
-          <div class="detail-layout">
+      <div class="detail-layout">
 
             <!-- LEFT COLUMN -->
             <div>
@@ -518,13 +523,13 @@
                   <span
                     id="detail-category"
                     class="detail-tag">
-                    Loading...
+                    Memuat...
                   </span>
 
                   <span
                     id="detail-status"
                     class="detail-tag status">
-                    Loading...
+                    Memuat...
                   </span>
                 </div>
 
@@ -536,17 +541,17 @@
 
                 <div class="detail-divider"></div>
 
-                <h2>Project Overview</h2>
+                <h2>Ringkasan Proyek</h2>
 
                 <p
                   id="detail-desc"
                   class="detail-description">
-                  Loading project description...
+                  Memuat deskripsi proyek...
                 </p>
 
                 <div class="detail-divider"></div>
 
-                <h3>Required Skills</h3>
+                <h3>Keterampilan yang Dibutuhkan</h3>
 
                 <div
                   id="detail-skills"
@@ -558,7 +563,7 @@
               <!-- UMKM INFORMATION -->
               <section class="detail-card">
 
-                <h2>About the UMKM</h2>
+                <h2>Tentang UMKM</h2>
 
                 <div class="business-identity">
 
@@ -572,7 +577,7 @@
                     <h3
                       id="detail-umkm-name"
                       class="business-name">
-                      Loading...
+                      Memuat...
                     </h3>
 
                     <p
@@ -599,7 +604,7 @@
               <section class="detail-card">
 
                 <span class="detail-muted">
-                  PROJECT COMPENSATION
+                  KOMPENSASI PROYEK
                 </span>
 
                 <div
@@ -609,17 +614,17 @@
                 </div>
 
                 <div class="detail-summary-row">
-                  <span>Project Status</span>
+                  <span>Status Proyek</span>
                   <strong id="summary-status">-</strong>
                 </div>
 
                 <div class="detail-summary-row">
-                  <span>Location</span>
+                  <span>Lokasi</span>
                   <strong id="summary-location">-</strong>
                 </div>
 
                 <div class="detail-summary-row">
-                  <span>Deadline</span>
+                  <span>Tenggat Waktu</span>
                   <strong id="summary-deadline">-</strong>
                 </div>
 
@@ -629,7 +634,7 @@
                   class="detail-apply-button"
                   id="btn-apply-modal"
                   disabled>
-                  Loading...
+                  Memuat...
                 </button>
 
                 <!-- CHAT BUTTON -->
@@ -638,14 +643,14 @@
                   class="detail-chat-button"
                   id="btn-chat-umkm"
                   disabled>
-                  💬 Chat with UMKM
+                  💬 Chat dengan UMKM
                 </button>
 
                 <p
                   id="apply-note"
                   class="detail-muted"
                   style="text-align:center;margin-top:12px;">
-                  Only student accounts can apply.
+                  Hanya akun Mahasiswa yang dapat melamar.
                 </p>
 
               </section>
@@ -653,19 +658,25 @@
               <!-- AI MATCHMAKER -->
               <section class="detail-ai-box">
 
-                <h2>✨ SkillBridge AI Matchmaker</h2>
+                <h2>✨ AI Matching SkillBridge</h2>
 
                 <p>
-                  Analyze how your skills match
-                  the project's requirements.
+                  Analisis kesesuaian keterampilanmu dengan kebutuhan proyek ini.
                 </p>
 
                 <button
                   type="button"
                   id="btn-run-ai"
                   class="detail-ai-button">
-                  Analyze My Skill Match
+                  Analisis Kecocokan Saya
                 </button>
+
+                <p
+                  id="ai-note"
+                  class="detail-muted"
+                  style="margin:10px 0 0;">
+                  Login sebagai Mahasiswa untuk menggunakan AI Matching.
+                </p>
 
                 <div
                   id="ai-results-box"
@@ -685,7 +696,7 @@
                   <p id="ai-reasoning-text"></p>
 
                   <h3 style="font-size:12px;">
-                    Matching Skills
+                    Keterampilan yang Cocok
                   </h3>
 
                   <div
@@ -694,7 +705,7 @@
                   </div>
 
                   <h3 style="font-size:12px;">
-                    Skills to Develop
+                    Keterampilan untuk Dikembangkan
                   </h3>
 
                   <div
@@ -706,14 +717,60 @@
 
               </section>
 
-            </aside>
-          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
 
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer-grid">
+        <div>
+          <a href="../index.html" class="footer-brand-lockup" aria-label="SkillBridge — Beranda">
+            <div class="nav-brand-logo-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div class="footer-brand-text">
+              <span class="footer-brand-title">SkillBridge</span>
+              <span class="footer-brand-sub">Akademia × UMKM</span>
+            </div>
+          </a>
+          <p class="site-footer-about">
+            Platform kolaborasi yang mempertemukan mahasiswa dan UMKM melalui
+            proyek nyata untuk mengembangkan keterampilan dan pertumbuhan usaha.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="site-footer-links">
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="../index.html#about">Tentang Kami</a></li>
+            <li><a href="projects.html">Marketplace</a></li>
+            <li><a href="../index.html#help">Pusat Bantuan</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Akun</h4>
+          <ul class="site-footer-links">
+            <li><a href="auth/login.html">Login</a></li>
+            <li><a href="auth/register.html?role=student">Daftar sebagai Mahasiswa</a></li>
+            <li><a href="auth/register.html?role=umkm">Daftar sebagai UMKM</a></li>
+            <li><a href="auth/login.html">Lupa Password</a></li>
+          </ul>
         </div>
       </div>
 
-    </main>
-  </div>
+      <div class="site-footer-bottom">
+        <p>&copy; 2026 SkillBridge. Dibuat untuk kolaborasi mahasiswa dan UMKM.</p>
+        <p>Hubungkan Keahlian, Ciptakan Peluang.</p>
+      </div>
+    </div>
+  </footer>
 
   <!-- APPLY MODAL -->
   <div
@@ -727,14 +784,14 @@
 
       <div class="application-modal-header">
         <h2 id="application-title">
-          Apply to Project
+          Lamar Proyek
         </h2>
 
         <button
           type="button"
           id="modal-close-btn"
           class="application-modal-close"
-          aria-label="Close">
+          aria-label="Tutup">
           &times;
         </button>
       </div>
@@ -751,7 +808,7 @@
 
           <div class="application-field">
             <label for="app-letter">
-              Motivation / Cover Letter *
+              Motivasi / Surat Lamaran *
             </label>
 
             <textarea
@@ -759,17 +816,17 @@
               required
               minlength="30"
               maxlength="5000"
-              placeholder="Explain why you're interested in this project...">
+              placeholder="Jelaskan alasan Anda tertarik dengan proyek ini dan bagaimana keterampilan Anda dapat membantu...">
             </textarea>
 
             <small class="detail-muted">
-              Minimum 30 characters.
+              Minimal 30 karakter.
             </small>
           </div>
 
           <div class="application-field">
             <label for="app-portfolio">
-              Portfolio / GitHub Link
+              Portofolio / Tautan GitHub
             </label>
 
             <input
@@ -778,27 +835,27 @@
               placeholder="https://github.com/username">
 
             <small class="detail-muted">
-              Optional.
+              Opsional.
             </small>
           </div>
 
           <div class="application-field">
             <label for="app-timeline">
-              Estimated Completion Time
+              Perkiraan Waktu Penyelesaian
             </label>
 
             <select id="app-timeline" required>
               <option value="1-2 minggu">
-                1–2 Weeks
+                1–2 minggu
               </option>
               <option value="3-4 minggu" selected>
-                3–4 Weeks
+                3–4 minggu
               </option>
               <option value="5-8 minggu">
-                5–8 Weeks
+                5–8 minggu
               </option>
               <option value="fleksibel">
-                Flexible
+                Fleksibel
               </option>
             </select>
           </div>
@@ -811,14 +868,14 @@
             type="button"
             id="modal-cancel-btn"
             class="btn btn-outline">
-            Cancel
+            Batal
           </button>
 
           <button
             type="submit"
             id="submit-application-btn"
             class="btn btn-primary">
-            Submit Application
+            Kirim Lamaran
           </button>
 
         </div>
@@ -835,10 +892,6 @@
   <script src="../assets/js/auth.js"></script>
   <script src="../assets/js/database.js"></script>
   <script src="../assets/js/api.js"></script>
-  <script src="../assets/js/settings.js"></script>
-
-  <!-- SHARED LAYOUT: SIDEBAR + TOPBAR -->
-  <script src="../assets/js/layout.js"></script>
 
   <script>
     "use strict";
@@ -885,7 +938,7 @@
     }
 
     function formatDate(value) {
-      if (!value) return "Not specified";
+      if (!value) return "Tidak ditentukan";
 
       const date = new Date(
         String(value).length === 10
@@ -893,7 +946,7 @@
           : value
       );
 
-      if (Number.isNaN(date.getTime())) return "-";
+      if (Number.isNaN(date.getTime())) return "Tidak ditentukan";
 
       return date.toLocaleDateString("id-ID", {
         day: "numeric",
@@ -906,10 +959,45 @@
       const amount = Number(value);
 
       if (!Number.isFinite(amount) || amount <= 0) {
-        return "Negotiable";
+        return "Kompensasi tidak dicantumkan";
       }
 
       return "Rp " + amount.toLocaleString("id-ID");
+    }
+
+    function projectStatusLabel(status) {
+      const labels = {
+        draft: "Draf",
+        recruiting: "Membuka Lamaran",
+        in_progress: "Sedang Berjalan",
+        completed: "Selesai",
+        cancelled: "Dibatalkan"
+      };
+
+      return labels[String(status || "").toLowerCase()] ||
+        "Status tidak diketahui";
+    }
+
+    function applicationStatusLabel(status) {
+      const labels = {
+        pending: "Menunggu Peninjauan",
+        accepted: "Diterima",
+        rejected: "Ditolak",
+        withdrawn: "Ditarik"
+      };
+
+      return labels[String(status || "").toLowerCase()] ||
+        "Terkirim";
+    }
+
+    function isStudent(user) {
+      return String(user?.role || "").toLowerCase() === "student";
+    }
+
+    function loginURLWithReturn() {
+      return auth.getPathTo("login") +
+        "?redirect=" +
+        encodeURIComponent(location.href);
     }
 
     // ===============================
@@ -922,7 +1010,7 @@
 
       if (!projectId) {
         throw new Error(
-          "Project ID tidak ditemukan. Buka proyek melalui Marketplace."
+          "ID proyek tidak ditemukan. Buka proyek melalui Marketplace."
         );
       }
 
@@ -930,11 +1018,29 @@
         throw new Error("Database service belum tersedia.");
       }
 
-      const project =
-        await window.SkillBridgeDB.getProjectById(projectId);
+      let project;
+
+      try {
+        project =
+          await window.SkillBridgeDB.getProjectById(projectId);
+      } catch (error) {
+        console.error("[SkillBridge Project Detail] Query error:", error);
+
+        if (error.code === "22P02") {
+          throw new Error(
+            "ID proyek tidak valid. Buka proyek melalui Marketplace."
+          );
+        }
+
+        throw new Error(
+          "Proyek gagal dimuat. Silakan coba lagi beberapa saat lagi."
+        );
+      }
 
       if (!project) {
-        throw new Error("Proyek tidak ditemukan di Supabase.");
+        throw new Error(
+          "Proyek tidak ditemukan atau sudah tidak tersedia."
+        );
       }
 
       currentProject = project;
@@ -958,12 +1064,16 @@
       setText("detail-title", p.title);
       setText(
         "detail-category",
-        p.category_name || p.category || "Uncategorized"
+        p.category_name || p.category || "Belum dikategorikan"
       );
-      setText("detail-status", p.status);
+      setText("detail-status", projectStatusLabel(p.status));
       setText(
         "detail-city",
-        "📍 " + (p.location || "Not specified")
+        "📍 " + (
+          p.location ||
+          p.umkm_city ||
+          "Lokasi belum dicantumkan"
+        )
       );
       setText(
         "detail-deadline",
@@ -972,19 +1082,19 @@
       setText(
         "detail-applicants",
         p.applicants_count != null
-          ? "👥 " + p.applicants_count + " Applicants"
-          : "👥 Applicants"
+          ? "👥 " + p.applicants_count + " pelamar"
+          : "👥 Data pelamar belum tersedia"
       );
 
       setText(
         "detail-desc",
-        p.description || "No description available."
+        p.description || "Deskripsi proyek belum dicantumkan."
       );
       setText("detail-budget", formatMoney(p.budget));
-      setText("summary-status", p.status);
+      setText("summary-status", projectStatusLabel(p.status));
       setText(
         "summary-location",
-        p.location || "Not specified"
+        p.location || p.umkm_city || "Belum dicantumkan"
       );
       setText(
         "summary-deadline",
@@ -999,12 +1109,15 @@
       setText("detail-umkm-name", businessName);
       setText(
         "business-avatar",
-        businessName.charAt(0).toUpperCase()
+        businessName.charAt(0).toUpperCase() || "U"
       );
-      setText(
-        "detail-umkm-meta",
-        p.umkm_city || p.location || "Not specified"
-      );
+
+      const umkmMeta = [
+        p.umkm_city || "Lokasi belum dicantumkan",
+        p.umkm_verified ? "UMKM Terverifikasi" : null
+      ].filter(Boolean).join(" • ");
+
+      setText("detail-umkm-meta", umkmMeta);
       setText(
         "detail-umkm-desc",
         p.umkm_description ||
@@ -1025,7 +1138,8 @@
           </span>
         `).join("");
       } else {
-        $("detail-skills").textContent = "No skills specified.";
+        $("detail-skills").textContent =
+          "Belum ada keterampilan yang dicantumkan.";
       }
 
       $("detail-status").className =
@@ -1048,24 +1162,27 @@
 
       if (!user) {
         applyButton.disabled = false;
-        applyButton.textContent = "Login to Apply";
+        applyButton.textContent = "Login untuk Melamar";
         setText(
           "apply-note",
-          "Login sebagai mahasiswa untuk melamar."
+          "Login sebagai Mahasiswa untuk mengirim lamaran."
         );
         return;
       }
 
-      if (String(user.role).toLowerCase() !== "student") {
+      if (!isStudent(user)) {
+        const isOwner =
+          String(user.role).toLowerCase() === "umkm" &&
+          currentProject.owner_id === user.id;
+
         applyButton.textContent =
-          user.role === "umkm" &&
-          currentProject.owner_id === user.id
-            ? "Your Project"
-            : "Student Only";
+          isOwner ? "Proyek Anda" : "Khusus Mahasiswa";
 
         setText(
           "apply-note",
-          "Only students can submit applications."
+          isOwner
+            ? "Anda pemilik proyek ini. Lamaran dikelola dari Dashboard UMKM."
+            : "Lamaran hanya dapat dikirim oleh akun Mahasiswa."
         );
         return;
       }
@@ -1082,25 +1199,20 @@
       myApplication = data;
 
       if (myApplication) {
-        const labels = {
-          pending: "Application Pending",
-          accepted: "Application Accepted",
-          rejected: "Application Rejected",
-          withdrawn: "Application Withdrawn"
-        };
-
         const label =
-          labels[myApplication.status] ||
-          "Application Submitted";
+          applicationStatusLabel(myApplication.status);
 
         applyButton.textContent = label;
         applyButton.disabled = true;
 
-        setText("application-status-title", label);
+        setText(
+          "application-status-title",
+          "Status Lamaran: " + label
+        );
         setText(
           "application-status-description",
-          "Lamaran telah tersimpan. Status saat ini: " +
-          myApplication.status + "."
+          "Lamaran Anda sudah tersimpan. Status saat ini: " +
+          label + "."
         );
 
         statusBox.className =
@@ -1112,27 +1224,27 @@
 
         setText(
           "apply-note",
-          "You have already applied to this project."
+          "Anda sudah pernah melamar proyek ini."
         );
 
         return;
       }
 
       if (currentProject.status !== "recruiting") {
-        applyButton.textContent = "Applications Closed";
+        applyButton.textContent = "Lamaran Ditutup";
         setText(
           "apply-note",
-          "This project is not accepting applications."
+          "Proyek ini sedang tidak membuka lamaran."
         );
         return;
       }
 
       applyButton.disabled = false;
-      applyButton.textContent = "Apply to This Project";
+      applyButton.textContent = "Lamar Proyek Ini";
 
       setText(
         "apply-note",
-        "Your application will be reviewed by the UMKM."
+        "Lamaran Anda akan ditinjau oleh pihak UMKM."
       );
     }
 
@@ -1154,13 +1266,13 @@
         const user = auth.getUser();
 
         if (!user) {
-          location.href = auth.getPathTo("login");
+          location.href = loginURLWithReturn();
           return;
         }
 
-        if (String(user.role).toLowerCase() !== "student") {
+        if (!isStudent(user)) {
           showMessage(
-            "Chat with UMKM hanya tersedia untuk akun Student."
+            "Fitur chat dengan UMKM hanya tersedia untuk akun Mahasiswa."
           );
           return;
         }
@@ -1215,12 +1327,14 @@
         const user = auth.getUser();
 
         if (!user) {
-          location.href = auth.getPathTo("login");
+          location.href = loginURLWithReturn();
           return;
         }
 
-        if (String(user.role).toLowerCase() !== "student") {
-          showMessage("Hanya Student yang dapat melamar.");
+        if (!isStudent(user)) {
+          showMessage(
+            "Hanya akun Mahasiswa yang dapat melamar proyek."
+          );
           return;
         }
 
@@ -1234,7 +1348,7 @@
 
         if (myApplication) {
           showMessage(
-            "Kamu sudah pernah melamar proyek ini."
+            "Anda sudah pernah melamar proyek ini."
           );
           return;
         }
@@ -1261,7 +1375,7 @@
         const errorBox = $("application-error");
 
         submitButton.disabled = true;
-        submitButton.textContent = "Submitting...";
+        submitButton.textContent = "Mengirim...";
         errorBox.style.display = "none";
 
         try {
@@ -1269,15 +1383,14 @@
 
           const user = auth.getUser();
 
-          if (!user ||
-              String(user.role).toLowerCase() !== "student") {
+          if (!user || !isStudent(user)) {
             throw new Error(
-              "Login sebagai mahasiswa terlebih dahulu."
+              "Login sebagai Mahasiswa terlebih dahulu."
             );
           }
 
           if (!currentProject) {
-            throw new Error("Project tidak ditemukan.");
+            throw new Error("Proyek tidak ditemukan.");
           }
 
           if (currentProject.status !== "recruiting") {
@@ -1288,7 +1401,7 @@
 
           if (myApplication) {
             throw new Error(
-              "Kamu sudah pernah melamar proyek ini."
+              "Anda sudah pernah melamar proyek ini."
             );
           }
 
@@ -1304,7 +1417,7 @@
 
           if (!window.SkillBridgeDB?.applyToProject) {
             throw new Error(
-              "Fungsi Apply tidak tersedia di database.js."
+              "Fitur lamaran belum tersedia. Silakan coba lagi."
             );
           }
 
@@ -1318,7 +1431,7 @@
           closeModal();
 
           showMessage(
-            "Lamaran berhasil dikirim. Status awal: Pending.",
+            "Lamaran berhasil dikirim. Status awal: Menunggu Peninjauan.",
             true
           );
 
@@ -1329,14 +1442,14 @@
 
           errorBox.textContent =
             error.code === "23505"
-              ? "Kamu sudah pernah melamar proyek ini."
+              ? "Anda sudah pernah melamar proyek ini."
               : error.message || "Gagal mengirim lamaran.";
 
           errorBox.style.display = "block";
 
         } finally {
           submitButton.disabled = false;
-          submitButton.textContent = "Submit Application";
+          submitButton.textContent = "Kirim Lamaran";
         }
       }
     );
@@ -1347,29 +1460,33 @@
 
     aiButton.addEventListener("click", async () => {
       aiButton.disabled = true;
-      aiButton.textContent = "Analyzing...";
+      aiButton.textContent = "Menganalisis...";
 
       try {
         await auth.ready();
 
         const user = auth.getUser();
 
-        if (!user ||
-            String(user.role).toLowerCase() !== "student") {
+        if (!user) {
+          location.href = loginURLWithReturn();
+          return;
+        }
+
+        if (!isStudent(user)) {
           throw new Error(
-            "Login sebagai Student untuk menggunakan AI Matching."
+            "AI Matching hanya tersedia untuk akun Mahasiswa."
           );
         }
 
         if (!currentProject) {
-          throw new Error("Project data belum tersedia.");
+          throw new Error("Data proyek belum tersedia.");
         }
 
         if (
           typeof window.SkillBridgeAI?.calculateMatch !==
           "function"
         ) {
-          throw new Error("Backend AI belum terhubung.");
+          throw new Error("Layanan AI Matching belum tersedia.");
         }
 
         const result =
@@ -1384,8 +1501,8 @@
           "ai-score-badge",
           result.match_score != null &&
           Number.isFinite(score)
-            ? score + "% Match"
-            : "Score unavailable"
+            ? score + "% Kecocokan"
+            : "Skor tidak tersedia"
         );
 
         setText(
@@ -1411,17 +1528,21 @@
           ? result.missing_skills
           : [];
 
-        $("ai-matched-skills").innerHTML = matched.map(skill => `
-          <span class="detail-skill">
-            ${escapeHTML(skill)}
-          </span>
-        `).join("");
+        $("ai-matched-skills").innerHTML = matched.length
+          ? matched.map(skill => `
+              <span class="detail-skill">
+                ${escapeHTML(skill)}
+              </span>
+            `).join("")
+          : '<span class="detail-muted">Tidak ada keterampilan yang cocok terdeteksi.</span>';
 
-        $("ai-missing-skills").innerHTML = missing.map(skill => `
-          <span class="detail-skill">
-            ${escapeHTML(skill)}
-          </span>
-        `).join("");
+        $("ai-missing-skills").innerHTML = missing.length
+          ? missing.map(skill => `
+              <span class="detail-skill">
+                ${escapeHTML(skill)}
+              </span>
+            `).join("")
+          : '<span class="detail-muted">Tidak ada keterampilan yang perlu ditingkatkan.</span>';
 
         $("ai-results-box").style.display = "block";
 
@@ -1429,14 +1550,50 @@
         console.error("[AI Matchmaker]", error);
 
         showMessage(
-          error.message || "AI Matching gagal."
+          error.message || "AI Matching gagal dijalankan."
         );
 
       } finally {
         aiButton.disabled = false;
-        aiButton.textContent = "Analyze My Skill Match";
+        aiButton.textContent = "Analisis Kecocokan Saya";
       }
     });
+
+    // ===============================
+    // ROLE-AWARE UI
+    // ===============================
+
+    function applyRoleUI() {
+      const user = auth.getUser();
+
+      if (!user) {
+        chatButton.hidden = false;
+        chatButton.textContent = "💬 Chat dengan UMKM";
+        setText(
+          "ai-note",
+          "Login sebagai Mahasiswa untuk menggunakan AI Matching."
+        );
+        return;
+      }
+
+      if (!isStudent(user)) {
+        chatButton.hidden = true;
+        aiButton.disabled = true;
+        aiButton.textContent = "Khusus Mahasiswa";
+        setText(
+          "ai-note",
+          "AI Matching hanya tersedia untuk akun Mahasiswa."
+        );
+        return;
+      }
+
+      chatButton.hidden = false;
+      chatButton.textContent = "💬 Chat dengan UMKM";
+      setText(
+        "ai-note",
+        "Analisis ini menggunakan profil keterampilan akun Mahasiswa Anda."
+      );
+    }
 
     // ===============================
     // PAGE INITIALIZATION
@@ -1445,21 +1602,14 @@
     async function initPage() {
       try {
         if (!auth) {
-          throw new Error("Auth service tidak tersedia.");
+          throw new Error("Layanan autentikasi tidak tersedia.");
         }
 
         await auth.ready();
 
         await loadProject();
 
-        const user = auth.getUser();
-
-        if (
-          user &&
-          String(user.role).toLowerCase() !== "student"
-        ) {
-          chatButton.hidden = true;
-        }
+        applyRoleUI();
 
       } catch (error) {
         console.error(
@@ -1468,13 +1618,27 @@
         );
 
         showMessage(
-          error.message || "Gagal memuat project."
+          error.message || "Gagal memuat proyek."
         );
 
+        setText("detail-title", "Proyek Tidak Tersedia");
+        setText("detail-category", "Tidak tersedia");
+        setText("detail-status", "Tidak tersedia");
+        setText("summary-status", "Tidak tersedia");
+
+        $("detail-status").className = "detail-tag closed";
+
         applyButton.disabled = true;
-        applyButton.textContent = "Project Unavailable";
+        applyButton.textContent = "Proyek Tidak Tersedia";
 
         chatButton.disabled = true;
+
+        aiButton.disabled = true;
+        aiButton.textContent = "Tidak Tersedia";
+        setText(
+          "ai-note",
+          "AI Matching tidak dapat dijalankan karena proyek gagal dimuat."
+        );
       }
     }
 
