@@ -1,103 +1,165 @@
-/**
- * SkillBridge Rework — Real-time Collaboration & Chat Module (chat.js)
- * Implements Supabase Realtime Channels (WebSocket) with offline LocalStorage fallback.
- */
 
+/**
+ * SkillBridge — Conversation Chat Service
+ * frontend/assets/js/chat.js
+ *
+ * New messages: public.conversation_messages
+ * Legacy Workspace messages are not deleted.
+ */
 (function () {
+  "use strict";
+
   class SkillBridgeChatService {
     constructor() {
+      this.conversationId = null;
       this.channel = null;
-      this.subscribers = new Set();
-      this.workspaceId = 'ws1';
+      this.listeners = new Set();
+      this.version = 0;
       this.isRealtimeConnected = false;
-      this.init();
     }
 
-    init() {
+    get client() {
       const client = window.supabaseClient;
-      if (client && typeof client.channel === 'function' && window.SkillBridgeDB && window.SkillBridgeDB.isLive()) {
-        try {
-          this.channel = client
-            .channel(`workspace-${this.workspaceId}`)
-            .on(
-              'postgres_changes',
-              { event: 'INSERT', schema: 'public', table: 'messages', filter: `workspace_id=eq.${this.workspaceId}` },
-              (payload) => {
-                this.notifySubscribers(payload.new);
-              }
-            )
-            .subscribe((status) => {
-              if (status === 'SUBSCRIBED') {
-                this.isRealtimeConnected = true;
-                console.log('[RealtimeChat] Connected to Supabase Realtime channel.');
-              }
-            });
-        } catch (e) {
-          console.warn('[RealtimeChat] Supabase Realtime subscription error, using local fallback:', e);
-        }
+      if (!client) throw new Error("Supabase belum tersedia.");
+      return client;
+    }
+
+    setConversation(id) {
+      const next = id ? String(id) : null;
+
+      if (next === this.conversationId) return;
+
+      this.unsubscribe();
+      this.conversationId = next;
+
+      if (next) this.subscribe();
+    }
+
+    subscribe() {
+      if (!this.conversationId) return;
+
+      const id = this.conversationId;
+      const version = ++this.version;
+
+      this.channel = this.client
+        .channel("sb-conversation-" + id + "-" + version)
+        .on(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "conversation_messages",
+            filter: "conversation_id=eq." + id
+          },
+          payload => {
+            if (
+              this.version === version &&
+              this.conversationId === id
+            ) {
+              this.listeners.forEach(callback => {
+                try {
+                  callback(payload.new);
+                } catch (error) {
+                  console.error("[Chat Listener]", error);
+                }
+              });
+            }
+          }
+        )
+        .subscribe(status => {
+          if (this.version !== version) return;
+
+          this.isRealtimeConnected =
+            status === "SUBSCRIBED";
+        });
+    }
+
+    unsubscribe() {
+      this.version++;
+
+      if (this.channel && window.supabaseClient) {
+        window.supabaseClient
+          .removeChannel(this.channel);
       }
 
-      // Offline / Multi-tab Broadcast Fallback
-      window.addEventListener('storage', (e) => {
-        if (e.key === 'SB_MESSAGES' || e.key === 'SB_MOCK_MESSAGES') {
-          try {
-            const msgs = JSON.parse(e.newValue || '[]');
-            if (msgs.length > 0) {
-              const latest = msgs[msgs.length - 1];
-              this.notifySubscribers(latest);
-            }
-          } catch (err) {
-            // Ignore parse errors
-          }
-        }
-      });
+      this.channel = null;
+      this.isRealtimeConnected = false;
     }
 
     onMessage(callback) {
-      if (typeof callback === 'function') {
-        this.subscribers.add(callback);
+      if (typeof callback !== "function") {
+        return () => {};
       }
-      return () => this.subscribers.delete(callback);
+
+      this.listeners.add(callback);
+
+      return () => this.listeners.delete(callback);
     }
 
-    notifySubscribers(message) {
-      this.subscribers.forEach((cb) => {
-        try {
-          cb(message);
-        } catch (err) {
-          console.error('[RealtimeChat] Subscriber handler error:', err);
-        }
-      });
-    }
+    async getHistory(conversationId = this.conversationId) {
+      if (!conversationId) return [];
 
-    async getHistory() {
-      if (window.SkillBridgeDB && window.SkillBridgeDB.getMessages) {
-        return await window.SkillBridgeDB.getMessages(this.workspaceId);
-      }
-      return [];
+      const { data, error } = await this.client
+        .from("conversation_messages")
+        .select("id,conversation_id,sender_id,content,created_at")
+        .eq("conversation_id", conversationId)
+        .order("created_at", { ascending: true });
+
+      if (error) throw error;
+
+      return data || [];
     }
 
     async postMessage(content) {
-      const user = window.SkillBridgeAuth ? window.SkillBridgeAuth.getUser() : null;
-      const senderName = user ? (user.name || user.business_name || 'Pengguna') : 'Mahasiswa';
-      const senderRole = user ? (user.role || 'mahasiswa') : 'mahasiswa';
-
-      const newMsg = {
-        workspace_id: this.workspaceId,
-        sender_name: senderName,
-        sender_role: senderRole,
-        content: content,
-        created_at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      };
-
-      if (window.SkillBridgeDB && window.SkillBridgeDB.sendMessage) {
-        const saved = await window.SkillBridgeDB.sendMessage(newMsg);
-        this.notifySubscribers(saved);
-        return saved;
+      if (!this.conversationId) {
+        throw new Error("Pilih percakapan terlebih dahulu.");
       }
-      return newMsg;
+
+      const value = String(content || "").trim();
+
+      if (!value) throw new Error("Pesan tidak boleh kosong.");
+
+      if (value.length > 4000) {
+        throw new Error("Pesan maksimal 4000 karakter.");
+      }
+
+      const { data: sessionData, error: sessionError } =
+        await this.client.auth.getUser();
+
+      if (sessionError) throw sessionError;
+
+      const userId = sessionData?.user?.id;
+
+      if (!userId) {
+        throw new Error("Sesi login tidak ditemukan.");
+      }
+
+      const { data, error } = await this.client
+        .from("conversation_messages")
+        .insert({
+          conversation_id: this.conversationId,
+          sender_id: userId,
+          content: value
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      return data;
+    }
+
+    destroy() {
+      this.unsubscribe();
+      this.conversationId = null;
+      this.listeners.clear();
     }
   }
 
-  window.SkillBridgeChat = new SkillBridgeChatService();
+  if (window.SkillBridgeChat) {
+    window.SkillBridgeChat.destroy?.();
+  }
+
+  window.SkillBridgeChat =
+    new SkillBridgeChatService();
 })();

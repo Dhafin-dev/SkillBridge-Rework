@@ -3,12 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Account — SkillBridge</title>
+  <meta name="description" content="Buat akun SkillBridge sebagai Mahasiswa atau UMKM dan mulai berkolaborasi melalui proyek nyata.">
+  <title>Daftar — SkillBridge</title>
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/skillbridge-mark.svg">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
+
   <style>
     .register-container {
-      min-height: calc(100vh - 72px);
+      flex: 1 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -51,9 +55,10 @@
       font-size: 0.875rem;
       color: #64748B;
       margin-bottom: 1.75rem;
-      max-width: 320px;
+      max-width: 340px;
       margin-left: auto;
       margin-right: auto;
+      line-height: 1.6;
     }
 
     .role-section-label {
@@ -68,6 +73,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      width: 100%;
       padding: 0.85rem 1.25rem;
       border: 1px solid #E2E8F0;
       border-radius: 1rem;
@@ -76,6 +82,7 @@
       margin-bottom: 0.75rem;
       transition: all 0.2s ease;
       text-align: left;
+      font-family: inherit;
     }
 
     .role-option-card:hover {
@@ -83,9 +90,19 @@
       background-color: #F8FAFC;
     }
 
+    .role-option-card:focus-visible {
+      outline: 2px solid #2563EB;
+      outline-offset: 2px;
+    }
+
     .role-option-card.active {
       border: 1.5px solid #2563EB;
       background-color: #EFF6FF;
+    }
+
+    .role-option-card.umkm-card.active {
+      border-color: #EA580C;
+      background-color: #FFF7ED;
     }
 
     .role-left {
@@ -123,11 +140,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .role-option-card.active .role-radio-dot {
       border-color: #2563EB;
       background-color: #2563EB;
+    }
+
+    .role-option-card.umkm-card.active .role-radio-dot {
+      border-color: #EA580C;
+      background-color: #EA580C;
     }
 
     .role-option-card.active .role-radio-dot::after {
@@ -136,6 +159,30 @@
       height: 6px;
       border-radius: var(--radius-full);
       background-color: #FFFFFF;
+    }
+
+    .role-hint {
+      display: none;
+      margin: 0.25rem 0 1.25rem;
+      padding: 0.8rem 1rem;
+      border-radius: 0.85rem;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      text-align: left;
+      font-size: 0.76rem;
+      color: #475569;
+      line-height: 1.55;
+    }
+
+    .role-hint.visible {
+      display: block;
+    }
+
+    .role-hint strong {
+      display: block;
+      color: #1E293B;
+      font-size: 0.78rem;
+      margin-bottom: 0.2rem;
     }
 
     .reg-input-group {
@@ -158,11 +205,24 @@
       align-items: center;
     }
 
-    .reg-input-box svg {
+    .reg-input-box svg.prefix-icon {
       position: absolute;
       left: 1rem;
       color: #94A3B8;
       pointer-events: none;
+    }
+
+    .reg-input-box svg.suffix-icon {
+      position: absolute;
+      right: 1rem;
+      color: #94A3B8;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .reg-input-box svg.suffix-icon:focus-visible {
+      outline: 2px solid #2563EB;
+      outline-offset: 2px;
     }
 
     .reg-input {
@@ -170,7 +230,7 @@
       background-color: #F8FAFC;
       border: 1px solid #E2E8F0;
       border-radius: 0.875rem;
-      padding: 0.8rem 1rem 0.8rem 2.85rem;
+      padding: 0.8rem 2.85rem 0.8rem 2.85rem;
       font-family: var(--font-family-base);
       font-size: 0.9rem;
       color: #0F172A;
@@ -183,107 +243,164 @@
       border-color: #2563EB;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
+
+    .field-help {
+      display: block;
+      margin-top: 0.35rem;
+      color: #94A3B8;
+      font-size: 0.72rem;
+      line-height: 1.45;
+    }
+
+    .register-status {
+      min-height: 1.1rem;
+      margin: 1rem 0 0;
+      font-size: 0.8rem;
+      color: #64748B;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .register-status.error {
+      color: #DC2626;
+    }
+
+    .register-status.success {
+      color: #15803D;
+    }
+
+    .register-footer-note {
+      margin-top: 1.75rem;
+      font-size: 0.85rem;
+      color: #64748B;
+      line-height: 1.7;
+    }
+
+    .register-footer-note a {
+      color: #2563EB;
+      font-weight: 700;
+    }
+
+    @media (max-width: 520px) {
+      .register-container {
+        padding: 2rem 0.85rem 2.5rem;
+      }
+
+      .register-card {
+        padding: 2rem 1.35rem;
+        border-radius: 1.5rem;
+      }
+
+      .reg-title {
+        font-size: 1.7rem;
+      }
+    }
   </style>
 </head>
-<body>
+<body class="public-page">
 
-  <!-- Top Navigation (Figma Navbar) -->
+  <!-- NAVBAR -->
   <header class="navbar">
     <div class="container nav-container">
-      <a href="../../index.html" class="nav-brand-lockup">
+      <a href="../../index.html" class="nav-brand-lockup" aria-label="SkillBridge — Beranda">
         <div class="nav-brand-logo-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
             <path d="M6 12v5c3 3 9 3 12 0v-5"/>
           </svg>
         </div>
         <div class="nav-brand-text">
           <span class="nav-brand-title">SkillBridge</span>
-          <span class="nav-brand-sub">Academia × Enterprise</span>
+          <span class="nav-brand-sub">Akademia × UMKM</span>
         </div>
       </a>
 
-      <nav>
+      <nav aria-label="Navigasi utama">
         <ul class="nav-links">
-          <li><a href="../../index.html">Home</a></li>
-          <li><a href="../../index.html#about">About</a></li>
-          <li><a href="../../index.html#help">Help &amp; FAQ</a></li>
-          <li><a href="../projects.html">Market</a></li>
+          <li><a href="../../index.html">Beranda</a></li>
+          <li><a href="../../index.html#about">Tentang Kami</a></li>
+          <li><a href="../projects.html">Marketplace</a></li>
+          <li><a href="../../index.html#help">Bantuan</a></li>
         </ul>
       </nav>
 
-      <div class="nav-actions">
+      <div class="nav-actions" id="navbar-auth-actions">
         <a href="login.html" class="nav-login-btn">Login</a>
-        <a href="register.html" class="nav-register-btn">Register</a>
+        <a href="register.html" class="nav-register-btn" aria-current="page">Daftar</a>
       </div>
     </div>
   </header>
 
-  <!-- Register Main Canvas -->
+  <!-- REGISTER CONTENT -->
   <main class="register-container">
     <div class="register-card">
       <div class="cap-badge">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
           <path d="M6 12v5c3 3 9 3 12 0v-5"/>
         </svg>
       </div>
 
-      <h1 class="reg-title">Create your account</h1>
-      <p class="reg-subtitle">Join SkillBridge to connect academia with enterprise.</p>
+      <h1 class="reg-title">Buat Akun SkillBridge</h1>
+      <p class="reg-subtitle">
+        Pilih jenis akun yang sesuai, lalu lengkapi data untuk mulai berkolaborasi.
+      </p>
 
-      <div class="role-section-label">I am a...</div>
+      <div class="role-section-label" id="roleSectionLabel">Saya mendaftar sebagai</div>
 
-      <!-- Role Selection Cards -->
-      <div class="role-option-card active student-card" id="roleStudent">
-        <div class="role-left">
-          <div class="role-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
-            </svg>
+      <div role="radiogroup" aria-labelledby="roleSectionLabel">
+        <button type="button" class="role-option-card student-card" id="roleStudent" role="radio" aria-checked="false">
+          <div class="role-left">
+            <div class="role-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div>
+              <div class="role-text-title">Mahasiswa</div>
+              <div class="role-text-desc">Mencari proyek dan pengalaman</div>
+            </div>
           </div>
-          <div>
-            <div class="role-text-title">Student</div>
-            <div class="role-text-desc">Looking for projects</div>
+          <div class="role-radio-dot" aria-hidden="true"></div>
+        </button>
+
+        <button type="button" class="role-option-card umkm-card" id="roleUmkm" role="radio" aria-checked="false">
+          <div class="role-left">
+            <div class="role-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
+                <path d="M2 7h20"/>
+              </svg>
+            </div>
+            <div>
+              <div class="role-text-title">UMKM</div>
+              <div class="role-text-desc">Mencari talenta mahasiswa</div>
+            </div>
           </div>
-        </div>
-        <div class="role-radio-dot"></div>
+          <div class="role-radio-dot" aria-hidden="true"></div>
+        </button>
       </div>
 
-      <div class="role-option-card umkm-card" id="roleUmkm">
-        <div class="role-left">
-          <div class="role-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
-              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-              <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
-              <path d="M2 7h20"/>
-            </svg>
-          </div>
-          <div>
-            <div class="role-text-title">UMKM</div>
-            <div class="role-text-desc">Looking for talent</div>
-          </div>
-        </div>
-        <div class="role-radio-dot"></div>
-      </div>
+      <div class="role-hint" id="roleHint" role="status" aria-live="polite"></div>
 
-      <form id="registerForm" style="margin-top: 1.5rem;">
+      <form id="registerForm" style="margin-top: 1.5rem;" novalidate>
         <div class="reg-input-group">
-          <label class="reg-label" for="regName">Full Name</label>
+          <label class="reg-label" for="regName">Nama Lengkap</label>
           <div class="reg-input-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="prefix-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
             </svg>
-            <input type="text" id="regName" class="reg-input" placeholder="e.g. Ahmad Dhafin" required>
+            <input type="text" id="regName" class="reg-input" placeholder="Masukkan nama lengkap" required autocomplete="name">
           </div>
         </div>
 
         <div class="reg-input-group">
-          <label class="reg-label" for="regEmail">Email Address</label>
+          <label class="reg-label" for="regEmail">Alamat Email</label>
           <div class="reg-input-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="prefix-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
             <input type="email" id="regEmail" class="reg-input" placeholder="nama@email.com" required autocomplete="email">
@@ -293,86 +410,331 @@
         <div class="reg-input-group">
           <label class="reg-label" for="regPassword">Password</label>
           <div class="reg-input-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="prefix-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
-            <input type="password" id="regPassword" class="reg-input" placeholder="Minimal 8 karakter" required autocomplete="new-password">
+            <input type="password" id="regPassword" class="reg-input" placeholder="Buat password" required autocomplete="new-password">
+            <svg class="suffix-icon" id="toggleRegPassword" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" role="button" tabindex="0" aria-label="Tampilkan password">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
           </div>
+          <small class="field-help">Minimal 8 karakter.</small>
         </div>
 
         <div class="reg-input-group">
-          <label class="reg-label" for="regConfirmPassword">Confirm Password</label>
+          <label class="reg-label" for="regConfirmPassword">Konfirmasi Password</label>
           <div class="reg-input-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="prefix-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
-            <input type="password" id="regConfirmPassword" class="reg-input" placeholder="Ulangi kata sandi" required autocomplete="new-password">
+            <input type="password" id="regConfirmPassword" class="reg-input" placeholder="Ulangi password" required autocomplete="new-password">
+            <svg class="suffix-icon" id="toggleRegConfirmPassword" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" role="button" tabindex="0" aria-label="Tampilkan password">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
           </div>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 1.25rem; border-radius: 0.875rem;">
-          Create Account
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <p id="registerStatus" class="register-status" role="status" aria-live="polite"></p>
+
+        <button type="submit" id="registerSubmit" class="btn btn-primary btn-block btn-lg" style="margin-top: 1.1rem; border-radius: 0.875rem;">
+          Buat Akun
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
         </button>
       </form>
 
-      <p style="margin-top: 1.75rem; font-size: 0.85rem; color: #64748B;">
-        Already have an account? <a href="login.html" style="color: #2563EB; font-weight: 700;">Log in</a>
+      <p class="register-footer-note">
+        Sudah memiliki akun? <a href="login.html">Login</a>
       </p>
     </div>
   </main>
 
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer-grid">
+        <div>
+          <a href="../../index.html" class="footer-brand-lockup" aria-label="SkillBridge — Beranda">
+            <div class="nav-brand-logo-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div class="footer-brand-text">
+              <span class="footer-brand-title">SkillBridge</span>
+              <span class="footer-brand-sub">Akademia × UMKM</span>
+            </div>
+          </a>
+          <p class="site-footer-about">
+            Platform kolaborasi yang mempertemukan mahasiswa dan UMKM melalui
+            proyek nyata untuk mengembangkan keterampilan dan pertumbuhan usaha.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="site-footer-links">
+            <li><a href="../../index.html">Beranda</a></li>
+            <li><a href="../../index.html#about">Tentang Kami</a></li>
+            <li><a href="../projects.html">Marketplace</a></li>
+            <li><a href="../../index.html#help">Pusat Bantuan</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Akun</h4>
+          <ul class="site-footer-links">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html?role=student">Daftar sebagai Mahasiswa</a></li>
+            <li><a href="register.html?role=umkm">Daftar sebagai UMKM</a></li>
+            <li><a href="login.html">Lupa Password</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <p>&copy; 2026 SkillBridge. Dibuat untuk kolaborasi mahasiswa dan UMKM.</p>
+        <p>Hubungkan Keahlian, Ciptakan Peluang.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DEPENDENCIES -->
+  <script src="../../assets/vendor/supabase.js"></script>
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/supabase.js"></script>
   <script src="../../assets/js/toast.js"></script>
   <script src="../../assets/js/auth.js"></script>
+
   <script>
-    let selectedRole = 'mahasiswa';
-    const roleStudentCard = document.getElementById('roleStudent');
-    const roleUmkmCard = document.getElementById('roleUmkm');
+    (function () {
+      "use strict";
 
-    roleStudentCard.addEventListener('click', () => {
-      selectedRole = 'mahasiswa';
-      roleStudentCard.classList.add('active');
-      roleUmkmCard.classList.remove('active');
-    });
+      const roleStudentCard = document.getElementById("roleStudent");
+      const roleUmkmCard = document.getElementById("roleUmkm");
+      const roleHint = document.getElementById("roleHint");
+      const form = document.getElementById("registerForm");
+      const submitBtn = document.getElementById("registerSubmit");
+      const statusElement = document.getElementById("registerStatus");
+      const passwordInput = document.getElementById("regPassword");
+      const confirmPasswordInput = document.getElementById("regConfirmPassword");
+      const params = new URLSearchParams(location.search);
 
-    roleUmkmCard.addEventListener('click', () => {
-      selectedRole = 'umkm';
-      roleUmkmCard.classList.add('active');
-      roleStudentCard.classList.remove('active');
-    });
+      let selectedRole = null;
 
-    document.getElementById('registerForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('regName').value.trim();
-      const email = document.getElementById('regEmail').value.trim();
-      const password = document.getElementById('regPassword').value;
-      const confirmPassword = document.getElementById('regConfirmPassword').value;
+      const roleContent = {
+        student: {
+          title: "Akun Mahasiswa",
+          description: "Gunakan akun ini untuk menjelajahi Marketplace, melamar proyek, mengerjakan Workspace, dan membangun portofolio."
+        },
+        umkm: {
+          title: "Akun UMKM",
+          description: "Gunakan akun ini untuk membuat proyek, mencari talenta mahasiswa melalui Talent Search, dan mengelola kolaborasi."
+        }
+      };
 
-      if (password !== confirmPassword) {
-        window.toast.error('Konfirmasi kata sandi tidak cocok!');
-        return;
+      function setStatus(message, type = "") {
+        statusElement.textContent = message;
+        statusElement.className = "register-status " + type;
       }
 
-      const newUser = window.SkillBridgeAuth.register({
-        name,
-        email,
-        password,
-        role: selectedRole
+      function selectRole(role) {
+        if (!roleContent[role]) return;
+
+        selectedRole = role;
+
+        const isStudent = role === "student";
+
+        roleStudentCard.classList.toggle("active", isStudent);
+        roleUmkmCard.classList.toggle("active", !isStudent);
+        roleStudentCard.setAttribute("aria-checked", String(isStudent));
+        roleUmkmCard.setAttribute("aria-checked", String(!isStudent));
+
+        roleHint.className = "role-hint visible";
+        roleHint.innerHTML =
+          "<strong>" + roleContent[role].title + "</strong>" +
+          "<span>" + roleContent[role].description + "</span>";
+      }
+
+      roleStudentCard.addEventListener("click", () => selectRole("student"));
+      roleUmkmCard.addEventListener("click", () => selectRole("umkm"));
+
+      roleStudentCard.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectRole("student");
+        }
       });
 
-      window.toast.success(`Akun ${newUser.name} berhasil didaftarkan! Mengalihkan...`);
-
-      setTimeout(() => {
-        if (selectedRole === 'umkm') {
-          window.location.href = '../umkm/dashboard.html';
-        } else {
-          window.location.href = '../student/dashboard.html';
+      roleUmkmCard.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectRole("umkm");
         }
-      }, 700);
-    });
+      });
+
+      const requestedRole = params.get("role");
+
+      if (requestedRole === "student" || requestedRole === "umkm") {
+        selectRole(requestedRole);
+      }
+
+      function togglePasswordVisibility(input, button) {
+        const visible = input.type === "password";
+
+        input.type = visible ? "text" : "password";
+        button.style.color = visible ? "#2563EB" : "#94A3B8";
+        button.setAttribute(
+          "aria-label",
+          visible ? "Sembunyikan password" : "Tampilkan password"
+        );
+      }
+
+      function bindPasswordToggle(inputId, buttonId) {
+        const input = document.getElementById(inputId);
+        const button = document.getElementById(buttonId);
+
+        button.addEventListener("click", () => {
+          togglePasswordVisibility(input, button);
+        });
+
+        button.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            togglePasswordVisibility(input, button);
+          }
+        });
+      }
+
+      bindPasswordToggle("regPassword", "toggleRegPassword");
+      bindPasswordToggle("regConfirmPassword", "toggleRegConfirmPassword");
+
+      function setLoading(loading) {
+        submitBtn.disabled = loading;
+        submitBtn.classList.toggle("is-loading", loading);
+        submitBtn.textContent = loading ? "Mendaftarkan akun..." : "Buat Akun";
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+
+        if (!selectedRole) {
+          setStatus("Pilih jenis akun Mahasiswa atau UMKM terlebih dahulu.", "error");
+          window.toast?.error("Pilih jenis akun terlebih dahulu.");
+          roleStudentCard.focus();
+          return;
+        }
+
+        if (!name) {
+          setStatus("Nama lengkap wajib diisi.", "error");
+          document.getElementById("regName").focus();
+          return;
+        }
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setStatus("Masukkan alamat email yang valid.", "error");
+          document.getElementById("regEmail").focus();
+          return;
+        }
+
+        if (password.length < 8) {
+          setStatus("Password minimal 8 karakter.", "error");
+          passwordInput.focus();
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          setStatus("Konfirmasi password tidak cocok.", "error");
+          confirmPasswordInput.focus();
+          return;
+        }
+
+        setLoading(true);
+        setStatus("Membuat akun SkillBridge...");
+
+        try {
+          const result = await window.SkillBridgeAuth.signUp({
+            name,
+            email,
+            password,
+            role: selectedRole
+          });
+
+          if (result.needsConfirmation) {
+            setStatus(
+              "Pendaftaran berhasil. Silakan cek email untuk konfirmasi akun.",
+              "success"
+            );
+            window.toast?.success(
+              "Pendaftaran berhasil. Silakan cek email untuk konfirmasi akun."
+            );
+
+            setTimeout(() => {
+              window.location.href =
+                window.SkillBridgeAuth.getPathTo("login") +
+                "?registered=1&email=" +
+                encodeURIComponent(email);
+            }, 1300);
+
+            return;
+          }
+
+          setStatus(
+            "Akun berhasil dibuat. Mengalihkan ke dashboard...",
+            "success"
+          );
+
+          window.toast?.success(
+            "Akun " + (result.user?.name || name) + " berhasil dibuat!"
+          );
+
+          setTimeout(() => {
+            window.location.href = window.SkillBridgeAuth.getPathTo(
+              selectedRole === "umkm" ? "umkm_dashboard" : "student_dashboard"
+            );
+          }, 700);
+        } catch (error) {
+          const message = error?.message || "Gagal mendaftar. Silakan coba lagi.";
+          setStatus(message, "error");
+          window.toast?.error(message);
+          setLoading(false);
+        }
+      });
+
+      (async () => {
+        try {
+          if (!window.SkillBridgeAuth?.ready) return;
+
+          await window.SkillBridgeAuth.ready();
+
+          const user = window.SkillBridgeAuth.getUser();
+
+          if (!user) return;
+
+          window.location.replace(
+            window.SkillBridgeAuth.getPathTo(
+              user.role === "umkm"
+                ? "umkm_dashboard"
+                : user.role === "admin"
+                  ? "admin_dashboard"
+                  : "student_dashboard"
+            )
+          );
+        } catch (error) {
+          console.warn("[SkillBridge Register]", error);
+        }
+      })();
+    })();
   </script>
 </body>
 </html>

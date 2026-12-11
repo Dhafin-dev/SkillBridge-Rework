@@ -1,402 +1,399 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Projects — SkillBridge</title>
-  <link rel="stylesheet" href="../../assets/css/style.css">
-  <link rel="stylesheet" href="../../assets/css/components.css">
-  <style>
-    .filter-tabs-row {
-      display: flex;
-      gap: 0.75rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .tab-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.25rem;
-      border-radius: 9999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid #E2E8F0;
-      background: #FFFFFF;
-      color: #64748B;
-      transition: all 0.2s ease;
-    }
-
-    .tab-pill-btn:hover {
-      border-color: #CBD5E1;
-      color: #0F172A;
-    }
-
-    .tab-pill-btn.active {
-      background: #2563EB;
-      color: #FFFFFF;
-      border-color: #2563EB;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-    }
-
-    .tab-pill-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 7px;
-      border-radius: 9999px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      background: #F1F5F9;
-      color: #475569;
-    }
-
-    .tab-pill-btn.active .tab-pill-badge {
-      background: #1D4ED8;
-      color: #FFFFFF;
-    }
-
-    .my-proj-card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 1.5rem;
-      padding: 1.75rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .my-proj-card:hover {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-    }
-
-    .progress-track-box {
-      background: #F8FAFC;
-      border: 1px solid #F1F5F9;
-      border-radius: 1rem;
-      padding: 1.25rem;
-      margin: 1.25rem 0;
-    }
-
-    .card-actions-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    @media (max-width: 640px) {
-      .card-actions-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/skillbridge-mark.svg">
+<title>My Projects — SkillBridge</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sp-header{margin-bottom:26px}
+.sp-header h1{font-size:clamp(27px,3vw,36px);font-weight:800;color:#0f172a;margin:0 0 8px}
+.sp-header p{font-size:14px;line-height:1.6;color:#64748b;margin:0}
+.sp-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px;padding-bottom:16px;border-bottom:1px solid #e2e8f0}
+.sp-tab{border:0;background:transparent;border-radius:11px;padding:11px 16px;font:inherit;font-size:13px;font-weight:700;color:#64748b;cursor:pointer}
+.sp-tab.active{background:#eff6ff;color:#2563eb}
+.sp-tab span{display:inline-block;padding:3px 8px;border-radius:999px;background:#e2e8f0;font-size:11px;margin-left:5px}
+.sp-tab.active span{background:#2563eb;color:white}
+.sp-card{background:#fff;border:1px solid #e2e8f0;border-radius:19px;padding:25px;margin-bottom:17px}
+.sp-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sp-badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp-badge{padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;background:#f1f5f9;color:#475569}
+.sp-badge.active{background:#dbeafe;color:#2563eb}
+.sp-badge.pending{background:#fef3c7;color:#92400e}
+.sp-badge.rejected{background:#fee2e2;color:#b91c1c}
+.sp-badge.completed{background:#dcfce7;color:#15803d}
+.sp-badge.revision{background:#ffedd5;color:#c2410c}
+.sp-card h2{font-size:20px;color:#0f172a;font-weight:800;margin:0 0 10px}
+.sp-desc{font-size:13px;line-height:1.7;color:#64748b;margin:0 0 17px;white-space:pre-line}
+.sp-meta{display:flex;flex-wrap:wrap;gap:12px 20px;margin-bottom:20px;font-size:12px;color:#64748b}
+.sp-meta strong{color:#334155}
+.sp-review{background:#eff6ff;border:1px solid #bfdbfe;border-radius:11px;color:#1d4ed8;padding:13px 15px;font-size:12px;line-height:1.6;margin-bottom:18px}
+.sp-review.revision{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.sp-review.completed{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.sp-progress{margin:16px 0}
+.sp-progress-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#475569;font-weight:700;margin-bottom:9px}
+.sp-progress-track{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.sp-progress-fill{height:100%;background:#2563eb;border-radius:999px}
+.sp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid #edf2f7;padding-top:19px;margin-top:20px}
+.sp-button{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:10px;background:#2563eb;color:#fff!important;font-size:12px;font-weight:800;text-decoration:none!important}
+.sp-button.secondary{background:#eff6ff;color:#2563eb!important}
+.sp-button:hover{filter:brightness(.96)}
+.sp-state{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:55px 20px;text-align:center}
+.sp-state h3{color:#0f172a;margin:0 0 9px}
+.sp-state p{font-size:13px;line-height:1.7;color:#64748b}
+.sp-error{padding:15px;border:1px solid #fecaca;border-radius:12px;background:#fef2f2;color:#b91c1c;margin-bottom:20px;font-size:13px;white-space:pre-wrap}
+@media(max-width:650px){.sp-card{padding:18px}.sp-tabs{flex-wrap:nowrap;overflow-x:auto}.sp-tab{white-space:nowrap}}
+</style>
 </head>
+
 <body class="dashboard-body">
-  <div class="dashboard-layout">
-    <!-- Sidebar -->
-    <aside class="dashboard-sidebar">
-      <div class="sidebar-header">
-        <a href="../../index.html" class="nav-brand-lockup">
-          <div class="nav-brand-logo-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-            </svg>
-          </div>
-          <span class="sidebar-brand-title">SkillBridge</span>
-        </a>
+<div class="dashboard-layout">
+  <aside class="dashboard-sidebar" id="shared-sidebar"></aside>
+  <main class="dashboard-main">
+    <header class="dashboard-topbar" id="shared-topbar"></header>
+    <div class="dashboard-canvas">
+
+      <div class="sp-header">
+        <h1>My Projects</h1>
+        <p>Track your industry collaborations, applications, and completed projects.</p>
       </div>
 
-      <div class="sidebar-nav">
-        <div class="sidebar-section-title">STUDENT MENU</div>
-        <a href="dashboard.html" class="sidebar-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
-          <span>Home</span>
-        </a>
-        <a href="../projects.html" class="sidebar-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
-            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-            <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
-            <path d="M2 7h20"/>
-          </svg>
-          <span>Market</span>
-        </a>
-        <a href="my-projects.html" class="sidebar-item active">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect width="20" height="14" x="2" y="7" rx="2" ry="2"/>
-            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-          </svg>
-          <span>My Projects</span>
-        </a>
-        <a href="workspace.html" class="sidebar-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          </svg>
-          <span>Messages</span>
-        </a>
-        <a href="profile.html" class="sidebar-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-          <span>Profile</span>
-        </a>
-      </div>
-
-      <div class="sidebar-footer">
-        <button onclick="window.SkillBridgeSettings.openModal()" class="sidebar-item" style="color: #64748B; width: 100%; border: none; background: transparent; cursor: pointer; text-align: left;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-          <span>Pengaturan &amp; Tema</span>
+      <div class="sp-tabs" id="sp-tabs">
+        <button type="button" class="sp-tab active" data-filter="active">
+          Active Projects <span id="sp-count-active">0</span>
+        </button>
+        <button type="button" class="sp-tab" data-filter="pending">
+          Pending <span id="sp-count-pending">0</span>
+        </button>
+        <button type="button" class="sp-tab" data-filter="rejected">
+          Rejected <span id="sp-count-rejected">0</span>
+        </button>
+        <button type="button" class="sp-tab" data-filter="completed">
+          Completed <span id="sp-count-completed">0</span>
         </button>
       </div>
-    </aside>
 
-    <!-- Main Canvas -->
-    <main class="dashboard-main">
-      <!-- Topbar -->
-      <header class="dashboard-topbar">
-        <div class="topbar-search">
-          <div class="input-with-icon">
-            <svg class="input-icon-prefix" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-            <input type="text" id="project-search-input" class="form-input" placeholder="Search..." style="border-radius: var(--radius-full); padding-left: 2.5rem; background-color: #F8FAFC; font-size: 0.85rem;">
-          </div>
-        </div>
+      <div id="sp-error" hidden></div>
 
-        <div class="topbar-actions">
-          <div class="notif-wrapper">
-            <button class="notif-bell-btn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
-                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-              </svg>
-              <span class="notif-badge"></span>
-            </button>
-          </div>
-
-          <div class="topbar-avatar-pill">
-            <div class="avatar-circle" id="student-avatar-circle">A</div>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
-          </div>
-        </div>
-      </header>
-
-      <!-- Content Body -->
-      <div class="dashboard-canvas">
-        <div style="margin-bottom: 2rem;">
-          <h1 style="font-size: 2.25rem; font-weight: 800; color: #0F172A; letter-spacing: -0.02em; margin-bottom: 0.5rem;">
-            My Projects
-          </h1>
-          <p style="color: #64748B; font-size: 0.95rem; margin: 0;">
-            Track your ongoing industry collaborations, milestones, and received reviews
-          </p>
-        </div>
-
-        <!-- Filter Tabs Matching Figma -->
-        <div class="filter-tabs-row">
-          <button class="tab-pill-btn active" data-tab="active" onclick="filterProjects('active')">
-            Active Projects <span class="tab-pill-badge" id="badge-count-active">3</span>
-          </button>
-          <button class="tab-pill-btn" data-tab="pending" onclick="filterProjects('pending')">
-            Pending <span class="tab-pill-badge" id="badge-count-pending">2</span>
-          </button>
-          <button class="tab-pill-btn" data-tab="completed" onclick="filterProjects('completed')">
-            Completed <span class="tab-pill-badge" id="badge-count-completed">2</span>
-          </button>
-        </div>
-
-        <!-- Projects Container -->
-        <div id="projects-container">
-          <div style="text-align: center; padding: 3.5rem 1.5rem; color: #64748B;">
-            <div style="font-size: 2rem; margin-bottom: 0.5rem;">⏳</div>
-            Memuat daftar proyek Anda...
-          </div>
+      <div id="sp-project-list">
+        <div class="sp-state">
+          <h3>Memuat proyek...</h3>
+          <p>Sedang mengambil data dari Supabase.</p>
         </div>
       </div>
-    </main>
-  </div>
 
-  <script src="../../assets/js/supabase.js"></script>
-  <script src="../../assets/js/toast.js"></script>
-  <script src="../../assets/js/auth.js"></script>
-  <script src="../../assets/js/settings.js"></script>
-  <script>
-    let currentFilter = 'active';
+    </div>
+  </main>
+</div>
 
-    async function renderStudentProjects(targetFilter = currentFilter) {
-      currentFilter = targetFilter;
-      document.querySelectorAll('.tab-pill-btn').forEach(b => b.classList.remove('active'));
-      const activeBtn = document.querySelector(`.tab-pill-btn[data-tab="${currentFilter}"]`);
-      if (activeBtn) activeBtn.classList.add('active');
+<script src="../../assets/vendor/supabase.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/supabase.js"></script>
+<script src="../../assets/js/toast.js"></script>
+<script src="../../assets/js/auth.js"></script>
+<script src="../../assets/js/database.js"></script>
+<script src="../../assets/js/settings.js"></script>
+<script src="../../assets/js/layout.js"></script>
 
-      const container = document.getElementById('projects-container');
-      const user = window.SkillBridgeAuth.getUser() || {};
-      const allApps = (await window.SkillBridgeDB.getApplications()) || [];
-      const allProjects = (await window.SkillBridgeDB.getProjects()) || [];
+<script>
+(() => {
+  "use strict";
 
-      // Find user's applications
-      const myApps = allApps.filter(a => 
-        (a.student_id && a.student_id === user.id) || 
-        (a.student_name && a.student_name.toLowerCase() === (user.name || '').toLowerCase())
-      );
+  const db = window.supabaseClient;
+  const auth = window.SkillBridgeAuth;
+  const list = document.getElementById("sp-project-list");
+  const errorBox = document.getElementById("sp-error");
 
-      // Join with project details
-      const userProjects = myApps.map(app => {
-        const proj = allProjects.find(p => p.id === app.project_id) || {
-          id: app.project_id || 'p_unknown',
-          title: 'Proyek Kolaborasi Industri',
-          category_name: 'Web Development',
-          umkm_name: 'Mitra UMKM',
-          budget: 2500000
-        };
+  let applications = [];
+  let projectsById = {};
+  let workspacesByProject = {};
+  let filter = "active";
 
-        let normalizedStatus = 'pending';
-        if (app.status === 'accepted') normalizedStatus = 'active';
-        if (app.status === 'completed' || proj.status === 'completed') normalizedStatus = 'completed';
+  const esc = value => String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
-        return {
-          appId: app.id,
-          projectId: proj.id,
-          title: proj.title,
-          category: proj.category_name || proj.category || 'Teknologi & Desain',
-          company: proj.umkm_name || 'Mitra UMKM',
-          stipend: proj.stipend_amount || proj.budget || 2500000,
-          status: normalizedStatus,
-          rawStatus: app.status,
-          appliedDate: app.created_at || 'Baru-baru ini'
-        };
-      });
+  const money = value =>
+    "Rp " + Number(value || 0).toLocaleString("id-ID");
 
-      // Update badge counters
-      const activeCount = userProjects.filter(p => p.status === 'active').length;
-      const pendingCount = userProjects.filter(p => p.status === 'pending').length;
-      const completedCount = userProjects.filter(p => p.status === 'completed').length;
+  function showError(message) {
+    errorBox.hidden = false;
+    errorBox.className = "sp-error";
+    errorBox.textContent = message;
+  }
 
-      const bActive = document.getElementById('badge-count-active');
-      const bPending = document.getElementById('badge-count-pending');
-      const bCompleted = document.getElementById('badge-count-completed');
-      if (bActive) bActive.textContent = activeCount;
-      if (bPending) bPending.textContent = pendingCount;
-      if (bCompleted) bCompleted.textContent = completedCount;
+  function showState(title, description) {
+    list.innerHTML = `
+      <div class="sp-state">
+        <h3>${esc(title)}</h3>
+        <p>${esc(description)}</p>
+      </div>`;
+  }
 
-      const filtered = userProjects.filter(p => p.status === currentFilter);
-      const esc = window.escapeHtml || (s => s);
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 1.5rem; padding: 3.5rem 1.5rem; text-align: center;">
-            <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">📋</div>
-            <h3 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 0 0 0.5rem;">Belum ada proyek dalam status "${currentFilter}"</h3>
-            <p style="color: #64748B; font-size: 0.9rem; max-width: 420px; margin: 0 auto 1.5rem;">
-              Jelajahi pasar proyek industri dan ajukan lamaran pada proyek UMKM yang relevan dengan keahlian Anda.
-            </p>
-            <a href="../projects.html" class="btn btn-primary" style="display: inline-flex; border-radius: 0.75rem; text-decoration: none;">
-              Jelajahi Market Proyek
-            </a>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filtered.map(p => {
-        const stipendFormatted = (p.stipend > 0) ? `Rp ${p.stipend.toLocaleString('id-ID')}` : 'Stipend Disepakati';
-        const statusBadge = p.status === 'active' 
-          ? '<span class="badge" style="background: #EFF6FF; color: #2563EB; font-weight: 700; border-radius: 9999px; padding: 4px 12px; font-size: 0.75rem;">Aktif Berjalan</span>'
-          : (p.status === 'completed'
-            ? '<span class="badge" style="background: #ECFDF5; color: #059669; font-weight: 700; border-radius: 9999px; padding: 4px 12px; font-size: 0.75rem;">Selesai</span>'
-            : '<span class="badge" style="background: #FEF3C7; color: #D97706; font-weight: 700; border-radius: 9999px; padding: 4px 12px; font-size: 0.75rem;">Menunggu Review</span>');
-
-        return `
-          <div class="my-proj-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-              <div style="display: flex; gap: 0.5rem; align-items: center;">
-                ${statusBadge}
-                <span class="badge" style="background: #F1F5F9; color: #475569; font-weight: 600; border-radius: 9999px; padding: 4px 12px; font-size: 0.75rem;">${esc(p.category)}</span>
-              </div>
-              <div style="font-size: 1.15rem; font-weight: 800; color: #0F172A;">${stipendFormatted}</div>
-            </div>
-
-            <h2 style="font-size: 1.35rem; font-weight: 800; color: #0F172A; margin: 0.85rem 0 0.4rem; letter-spacing: -0.01em;">
-              ${esc(p.title)}
-            </h2>
-
-            <div style="display: flex; align-items: center; gap: 0.5rem; color: #64748B; font-size: 0.875rem; margin-bottom: 1.25rem;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect width="16" height="20" x="4" y="2" rx="2" ry="2"/>
-                <path d="M9 22v-4h6v4"/>
-              </svg>
-              <span>${esc(p.company)}</span>
-            </div>
-
-            ${p.status === 'active' ? `
-              <div class="progress-track-box">
-                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; color: #0F172A; margin-bottom: 0.5rem;">
-                  <span>Sprint Kolaborasi</span>
-                  <span style="color: #2563EB;">Sedang Berlangsung</span>
-                </div>
-                <div style="height: 8px; border-radius: 9999px; background: #E2E8F0; overflow: hidden;">
-                  <div style="width: 65%; height: 100%; background: #2563EB; border-radius: 9999px;"></div>
-                </div>
-                <div style="text-align: right; font-size: 0.8rem; font-weight: 700; color: #0F172A; margin-top: 0.5rem;">
-                  65% Selesai
-                </div>
-              </div>
-            ` : ''}
-
-            <div class="card-actions-grid">
-              ${p.status === 'active' ? `
-                <a href="workspace.html?id=${p.projectId}" class="btn btn-primary" style="justify-content: center; border-radius: 0.875rem; padding: 0.85rem; text-decoration: none;">
-                  <span>Buka Workspace</span>
-                </a>
-                <a href="workspace.html?id=${p.projectId}&chat=1" class="btn btn-outline" style="justify-content: center; border-radius: 0.875rem; padding: 0.85rem; color: #2563EB; border-color: #BFDBFE; background: #EFF6FF; text-decoration: none;">
-                  <span>Buka Chat</span>
-                </a>
-              ` : (p.status === 'completed' ? `
-                <a href="workspace.html?id=${p.projectId}" class="btn btn-outline" style="justify-content: center; border-radius: 0.875rem; padding: 0.85rem; text-decoration: none;">
-                  <span>Lihat Arsip Workspace</span>
-                </a>
-                <a href="profile.html" class="btn btn-secondary" style="justify-content: center; border-radius: 0.875rem; padding: 0.85rem; text-decoration: none;">
-                  <span>Lihat Ulasan</span>
-                </a>
-              ` : `
-                <a href="../projects.html" class="btn btn-outline" style="justify-content: center; border-radius: 0.875rem; padding: 0.85rem; text-decoration: none;">
-                  <span>Lihat Lowongan Proyek</span>
-                </a>
-                <button onclick="window.toast.info('Lamaran Anda sedang dalam antrean evaluasi UMKM')" class="btn btn-secondary" style="justify-content: center; border-radius: 0.875rem; padding: 0.85rem;">
-                  <span>Cek Status</span>
-                </button>
-              `)}
-            </div>
-          </div>
-        `;
-      }).join('');
+  function statusFor(app, workspace) {
+    if (workspace?.review_state === "approved" ||
+        workspace?.status === "completed") {
+      return "completed";
     }
 
-    function filterProjects(status) {
-      renderStudentProjects(status);
+    const status = String(app.status || "pending").toLowerCase();
+
+    if (status === "rejected") return "rejected";
+    if (status === "accepted") return "active";
+    if (status === "completed") return "completed";
+    return "pending";
+  }
+
+  function reviewInformation(workspace) {
+    if (!workspace) return "";
+
+    const state = workspace.review_state || "working";
+
+    if (state === "submitted") {
+      return `
+        <div class="sp-review">
+          <strong>Menunggu Persetujuan UMKM</strong>
+          <div>Hasil akhir sudah dikirim. UMKM sedang memeriksa pekerjaanmu.</div>
+        </div>`;
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      window.SkillBridgeAuth.requireAuth('mahasiswa');
-      const user = window.SkillBridgeAuth.getUser();
-      if (user) {
-        const circle = document.getElementById('student-avatar-circle');
-        if (circle) circle.textContent = (user.name || 'A')[0].toUpperCase();
-      }
-      renderStudentProjects('active');
+    if (state === "revision_requested") {
+      return `
+        <div class="sp-review revision">
+          <strong>Revisi Diperlukan</strong>
+          <div>${esc(
+            workspace.revision_note ||
+            "UMKM meminta perbaikan sebelum proyek dapat diselesaikan."
+          )}</div>
+        </div>`;
+    }
+
+    if (state === "approved") {
+      return `
+        <div class="sp-review completed">
+          <strong>Project Approved</strong>
+          <div>UMKM telah menyetujui hasil akhir pekerjaanmu.</div>
+        </div>`;
+    }
+
+    return "";
+  }
+
+  function renderProjects() {
+    const items = applications.map(app => {
+      const project = projectsById[app.project_id] || {};
+      const workspace = workspacesByProject[app.project_id] || null;
+
+      return {
+        app,
+        project,
+        workspace,
+        status: statusFor(app, workspace)
+      };
     });
-  </script>
+
+    for (const status of ["active", "pending", "rejected", "completed"]) {
+      const count = items.filter(item => item.status === status).length;
+      const el = document.getElementById("sp-count-" + status);
+      if (el) el.textContent = count;
+    }
+
+    const filtered = items.filter(item => item.status === filter);
+
+    if (!filtered.length) {
+      showState(
+        "Belum Ada Proyek",
+        filter === "active"
+          ? "Belum ada proyek aktif. Periksa tab Pending atau jelajahi Market."
+          : "Belum ada proyek dengan status ini."
+      );
+      return;
+    }
+
+    list.innerHTML = filtered.map(({ app, project, workspace, status }) => {
+      const title = project.title || "Proyek Kolaborasi";
+      const description = project.description || "";
+      const progress = workspace
+        ? Math.max(0, Math.min(100, Number(workspace.progress_percent || 0)))
+        : 0;
+
+      const labels = {
+        active: "ACTIVE",
+        pending: "PENDING",
+        rejected: "REJECTED",
+        completed: "COMPLETED"
+      };
+
+      const workspaceURL = workspace?.id
+        ? "workspace.html?id=" + encodeURIComponent(workspace.id)
+        : null;
+
+      const review = reviewInformation(workspace);
+
+      const actions = workspaceURL
+        ? `
+          <a href="${workspaceURL}" class="sp-button">
+            ${status === "completed" ? "Lihat Workspace" :
+              workspace.review_state === "revision_requested" ?
+              "Kerjakan Revisi" : "Buka Workspace"}
+          </a>
+          ${status !== "completed" ? `
+            <a href="${workspaceURL}&chat=1" class="sp-button secondary">
+              Buka Chat
+            </a>` : ""}
+        `
+        : status === "pending"
+          ? `<a href="../projects.html" class="sp-button secondary">Jelajahi Market</a>`
+          : status === "rejected"
+            ? `<a href="../projects.html" class="sp-button secondary">Cari Proyek Lain</a>`
+            : `<span style="font-size:12px;color:#64748b">
+                 Lamaran sudah diterima. Workspace belum tersedia.
+               </span>`;
+
+      return `
+        <article class="sp-card">
+          <div class="sp-card-head">
+            <div class="sp-badges">
+              <span class="sp-badge ${status}">${labels[status]}</span>
+              ${workspace?.review_state === "revision_requested"
+                ? `<span class="sp-badge revision">REVISION</span>` : ""}
+              ${workspace?.review_state === "submitted"
+                ? `<span class="sp-badge pending">AWAITING REVIEW</span>` : ""}
+            </div>
+            <strong style="font-size:14px;color:#0f172a">
+              ${money(project.budget)}
+            </strong>
+          </div>
+
+          <h2>${esc(title)}</h2>
+          <p class="sp-desc">${esc(description)}</p>
+
+          ${review}
+
+          <div class="sp-meta">
+            <span><strong>Lokasi:</strong> ${esc(project.location || "-")}</span>
+            <span><strong>Status Lamaran:</strong> ${esc(app.status || "pending")}</span>
+            <span><strong>Status Workspace:</strong> ${esc(workspace?.status || "-")}</span>
+          </div>
+
+          ${workspace && status === "active" ? `
+            <div class="sp-progress">
+              <div class="sp-progress-head">
+                <span>Progress Proyek</span>
+                <span>${progress}%</span>
+              </div>
+              <div class="sp-progress-track">
+                <div class="sp-progress-fill" style="width:${progress}%"></div>
+              </div>
+            </div>` : ""}
+
+          <div class="sp-actions">${actions}</div>
+        </article>`;
+    }).join("");
+  }
+
+  async function loadProjects() {
+    showState("Memuat proyek...", "Sedang mengambil data dari Supabase.");
+    errorBox.hidden = true;
+
+    try {
+      if (!db || !auth) {
+        throw new Error("Supabase atau Auth belum siap.");
+      }
+
+      await auth.ready();
+      const user = await auth.requireAuth("student");
+      if (!user?.id) {
+        throw new Error("Sesi Student tidak ditemukan. Silakan login kembali.");
+      }
+
+      // Ambil lamaran milik student yang sedang login.
+      const appResult = await db
+        .from("project_applications")
+        .select("*")
+        .eq("student_id", user.id)
+        .order("created_at", { ascending: false });
+
+      if (appResult.error) throw appResult.error;
+
+      applications = appResult.data || [];
+      projectsById = {};
+      workspacesByProject = {};
+
+      const projectIds = [...new Set(
+        applications.map(app => app.project_id).filter(Boolean)
+      )];
+
+      if (projectIds.length) {
+        const [projectsResult, workspacesResult] = await Promise.all([
+          db.from("projects")
+            .select("id,title,description,budget,location,status")
+            .in("id", projectIds),
+
+          db.from("workspaces")
+            .select("id,project_id,student_id,status,review_state,revision_note,progress_percent")
+            .eq("student_id", user.id)
+            .in("project_id", projectIds)
+        ]);
+
+        if (projectsResult.error) {
+          console.warn("[Student Projects]", projectsResult.error);
+          showError("Sebagian detail proyek tidak dapat dibaca: " +
+            projectsResult.error.message);
+        } else {
+          for (const project of projectsResult.data || []) {
+            projectsById[project.id] = project;
+          }
+        }
+
+        if (workspacesResult.error) {
+          console.warn("[Student Workspaces]", workspacesResult.error);
+          showError("Workspace gagal dimuat: " + workspacesResult.error.message);
+        } else {
+          for (const workspace of workspacesResult.data || []) {
+            workspacesByProject[workspace.project_id] = workspace;
+          }
+        }
+      }
+
+      renderProjects();
+
+    } catch (error) {
+      console.error("[Student My Projects]", error);
+      showError("Gagal memuat proyek: " + error.message);
+      list.innerHTML = "";
+    }
+  }
+
+  document.getElementById("sp-tabs").addEventListener("click", event => {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
+
+    filter = button.dataset.filter;
+
+    document.querySelectorAll(".sp-tab").forEach(tab => {
+      tab.classList.toggle("active", tab === button);
+    });
+
+    renderProjects();
+  });
+
+  function init() {
+    loadProjects();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
 </body>
 </html>

@@ -1,328 +1,384 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Review Pelamar Mahasiswa — SkillBridge</title>
-  <link rel="stylesheet" href="../../assets/css/style.css">
-  <link rel="stylesheet" href="../../assets/css/components.css">
-  <style>
-    .applicant-card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 1.5rem;
-      padding: 1.75rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      transition: all 0.2s ease;
-    }
-
-    .applicant-card:hover {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/skillbridge-mark.svg">
+<title>Applicants — SkillBridge</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sbap-header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sbap-header h1{font-size:clamp(26px,3vw,36px);font-weight:800;color:#0f172a;margin:0 0 6px}
+.sbap-header p{font-size:14px;color:#64748b;margin:0;line-height:1.6}
+.sbap-filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sbap-count{background:#eff6ff;color:#2563eb;padding:9px 15px;border-radius:999px;font-size:12px;font-weight:800}
+.sbap-select{min-width:250px;max-width:100%;border:1px solid #dbe3ef;background:#fff;border-radius:12px;padding:12px 16px;font:inherit;font-size:13px;color:#334155}
+.sbap-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:25px;margin-bottom:18px}
+.sbap-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.sbap-person{display:flex;align-items:center;gap:14px}
+.sbap-avatar{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#eff6ff;color:#2563eb;font-weight:800;font-size:20px;flex-shrink:0}
+.sbap-person h2{font-size:17px;font-weight:800;color:#0f172a;margin:0 0 5px}
+.sbap-person p{font-size:12px;color:#64748b;margin:0}
+.sbap-status{display:inline-block;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;background:#fef3c7;color:#92400e}
+.sbap-status.accepted{background:#dcfce7;color:#15803d}
+.sbap-status.rejected{background:#fee2e2;color:#b91c1c}
+.sbap-section{margin-top:20px}
+.sbap-section strong{font-size:12px;color:#475569}
+.sbap-skills{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.sbap-skill{font-size:11px;color:#475569;background:#f1f5f9;padding:6px 10px;border-radius:7px}
+.sbap-letter{margin-top:18px;padding:18px;background:#f8fafc;border:1px solid #f1f5f9;border-radius:12px;font-size:13px;line-height:1.7;color:#475569;white-space:pre-wrap;overflow-wrap:anywhere}
+.sbap-letter strong{display:block;margin-bottom:7px;color:#0f172a}
+.sbap-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px;padding-top:20px;border-top:1px solid #e2e8f0}
+.sbap-btn{border:0;border-radius:10px;padding:12px 17px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;background:#2563eb;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.sbap-btn.reject{background:#fef2f2;color:#dc2626;border:1px solid #fecaca}
+.sbap-btn.workspace{background:#eff6ff;color:#2563eb}
+.sbap-btn:disabled{opacity:.55;cursor:wait}
+.sbap-state{background:#fff;border:1px dashed #cbd5e1;border-radius:20px;text-align:center;padding:65px 20px;color:#64748b}
+.sbap-state h3{font-size:20px;color:#0f172a;margin:0 0 8px}
+.sbap-state p{font-size:13px;line-height:1.7}
+.sbap-error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:12px;padding:16px;margin-bottom:20px;white-space:pre-wrap;font-size:13px}
+@media(max-width:650px){.sbap-card{padding:19px}.sbap-select{width:100%}.sbap-filters{width:100%}}
+</style>
 </head>
 <body class="dashboard-body">
-  <div class="dashboard-layout">
-    <!-- Sidebar -->
-    <aside class="dashboard-sidebar">
-      <div class="sidebar-header">
-        <a href="../../index.html" class="nav-brand-lockup">
-          <div class="nav-brand-logo-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-            </svg>
-          </div>
-          <span class="sidebar-brand-title">SkillBridge</span>
-        </a>
-      </div>
-
-      <div class="sidebar-nav">
-        <div class="sidebar-section-title">UMKM MENU</div>
-        <a href="dashboard.html" class="sidebar-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
-          <span>Dashboard</span>
-        </a>
-        <a href="talent-search.html" class="sidebar-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-          <span>Talent Search</span>
-        </a>
-        <a href="my-projects.html" class="sidebar-item active">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect width="20" height="14" x="2" y="7" rx="2" ry="2"/>
-            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-          </svg>
-          <span>Projects</span>
-        </a>
-        <a href="../student/workspace.html" class="sidebar-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          </svg>
-          <span>Messages</span>
-        </a>
-        <a href="profile.html" class="sidebar-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-          <span>Profile</span>
-        </a>
-      </div>
-
-      <div class="sidebar-footer">
-        <button onclick="window.SkillBridgeSettings ? window.SkillBridgeSettings.openModal() : window.location.href='settings.html'" class="sidebar-item" style="color: #64748B; width: 100%; border: none; background: transparent; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 0.75rem;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-          <span>Pengaturan & Tema</span>
-        </button>
-      </div>
-    </aside>
-
-    <!-- Main Canvas -->
-    <main class="dashboard-main">
-      <!-- Topbar -->
-      <header class="dashboard-topbar">
-        <div class="topbar-search">
-          <div class="input-with-icon">
-            <svg class="input-icon-prefix" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-            <input type="text" class="form-input" placeholder="Search..." style="border-radius: var(--radius-full); padding-left: 2.5rem; background-color: #F8FAFC; font-size: 0.85rem;">
-          </div>
+<div class="dashboard-layout">
+  <aside class="dashboard-sidebar" id="shared-sidebar"></aside>
+  <main class="dashboard-main">
+    <header class="dashboard-topbar" id="shared-topbar"></header>
+    <div class="dashboard-canvas">
+      <div class="sbap-header">
+        <div>
+          <h1>Evaluasi Pelamar Mahasiswa</h1>
+          <p>Tinjau lamaran mahasiswa dan pilih kandidat yang sesuai untuk proyek UMKM Anda.</p>
         </div>
-
-        <div class="topbar-actions">
-          <div class="notif-wrapper">
-            <button class="notif-bell-btn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
-                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-              </svg>
-              <span class="notif-badge"></span>
-            </button>
-          </div>
-
-          <div class="topbar-avatar-pill">
-            <div class="avatar-circle" id="umkm-avatar-circle" style="background: #2563EB; color: #FFFFFF;">L</div>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
-          </div>
-        </div>
-      </header>
-
-      <!-- Dashboard Canvas -->
-      <div class="dashboard-canvas">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
-          <div>
-            <h1 style="font-size: 2.25rem; font-weight: 800; color: #0F172A; letter-spacing: -0.02em; margin: 0 0 4px;">
-              Evaluasi Pelamar Mahasiswa
-            </h1>
-            <p style="color: #64748B; font-size: 0.95rem; margin: 0;">
-              Gunakan evaluasi AI Gemini 3.8 Flash untuk menyaring kandidat terbaik untuk proyek Anda.
-            </p>
-          </div>
-
-          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-            <span class="badge" id="applicants-count-badge" style="background: #EFF6FF; color: #2563EB; font-weight: 800; border-radius: 9999px; padding: 6px 14px; font-size: 0.85rem;">
-              0 Pelamar Terdaftar
-            </span>
-            <select id="project-selector" class="form-select" style="min-width: 280px; border-radius: 9999px;">
-              <!-- Populated by JS -->
-            </select>
-          </div>
-        </div>
-
-        <!-- Applicants List Container -->
-        <div id="applicants-list-container">
-          <!-- Rendered via JS -->
+        <div class="sbap-filters">
+          <span class="sbap-count" id="applicants-count-badge">0 Pelamar</span>
+          <select id="project-selector" class="sbap-select">
+            <option value="">Memuat proyek...</option>
+          </select>
         </div>
       </div>
-    </main>
-  </div>
 
-  <script src="../../assets/js/toast.js"></script>
-  <script src="../../assets/js/supabase.js"></script>
-  <script src="../../assets/js/auth.js"></script>
-  <script src="../../assets/js/settings.js"></script>
-  <script src="../../assets/js/notifications.js"></script>
-  <script src="../../assets/js/api.js"></script>
-  <script>
-    let currentProject = null;
+      <div id="applicants-error" hidden></div>
+      <div id="applicants-list-container">
+        <div class="sbap-state">
+          <h3>Memuat data pelamar...</h3>
+          <p>Mengambil lamaran dari Supabase.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
 
-    async function initPage() {
-      if (!window.SkillBridgeAuth.requireAuth(['umkm'])) return;
+<script src="../../assets/vendor/supabase.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/supabase.js"></script>
+<script src="../../assets/js/toast.js"></script>
+<script src="../../assets/js/auth.js"></script>
+<script src="../../assets/js/database.js"></script>
+<script src="../../assets/js/settings.js"></script>
+<script src="../../assets/js/layout.js"></script>
 
-      const user = window.SkillBridgeAuth.getUser() || {};
-      if (user.company_name || user.name) {
-        document.getElementById('umkm-avatar-circle').textContent = (user.company_name || user.name)[0].toUpperCase();
-      }
+<script>
+(() => {
+  "use strict";
 
-      const urlParams = new URLSearchParams(window.location.search);
-      const targetProjectId = urlParams.get('project_id') || urlParams.get('projectId') || 'p1';
+  const db = window.supabaseClient;
+  const auth = window.SkillBridgeAuth;
+  const selector = document.getElementById("project-selector");
+  const container = document.getElementById("applicants-list-container");
+  const badge = document.getElementById("applicants-count-badge");
+  const errorBox = document.getElementById("applicants-error");
 
-      const projects = await window.SkillBridgeDB.getProjects();
-      const selector = document.getElementById('project-selector');
+  let owner = null;
+  let myProjects = [];
+  let currentProject = null;
+  let applicants = [];
+  let workspaces = [];
+  let busy = false;
 
-      selector.innerHTML = projects.map(p => `
-        <option value="${p.id}" ${p.id === targetProjectId ? 'selected' : ''}>
-          ${p.title} (${p.applicants_count || 0} Pelamar)
-        </option>
-      `).join('');
+  const esc = value => String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
-      selector.addEventListener('change', () => {
-        loadApplicants(selector.value);
-      });
+  function showError(text) {
+    errorBox.hidden = false;
+    errorBox.className = "sbap-error";
+    errorBox.textContent = text;
+  }
 
-      await loadApplicants(selector.value || targetProjectId);
+  function clearError() {
+    errorBox.hidden = true;
+    errorBox.textContent = "";
+  }
+
+  function showState(title, description) {
+    container.innerHTML = `
+      <div class="sbap-state">
+        <h3>${esc(title)}</h3>
+        <p>${esc(description)}</p>
+      </div>`;
+  }
+
+  function findWorkspace(app) {
+    return workspaces.find(ws =>
+      String(ws.project_id) === String(app.project_id) &&
+      String(ws.student_id) === String(app.student_id)
+    );
+  }
+
+  function statusLabel(status) {
+    const value = String(status || "pending").toLowerCase();
+    if (value === "accepted") return "Diterima";
+    if (value === "rejected") return "Ditolak";
+    return "Menunggu Keputusan";
+  }
+
+  function renderApplicants() {
+    badge.textContent = `${applicants.length} Pelamar`;
+
+    if (!applicants.length) {
+      showState(
+        "Belum Ada Pelamar",
+        "Belum ada lamaran mahasiswa untuk proyek yang dipilih."
+      );
+      return;
     }
 
-    async function loadApplicants(projectId) {
-      currentProject = await window.SkillBridgeDB.getProjectById(projectId);
-      const applicants = await window.SkillBridgeDB.getApplicationsForProject(projectId);
-      const container = document.getElementById('applicants-list-container');
-      const badge = document.getElementById('applicants-count-badge');
-      if (badge) {
-        badge.textContent = `${applicants.length} Pelamar Terdaftar`;
+    container.innerHTML = applicants.map(app => {
+      const status = String(app.status || "pending").toLowerCase();
+      const name = app.student_name || "Mahasiswa";
+      const university = app.student_university || "Universitas belum diisi";
+      const skills = Array.isArray(app.student_skills)
+        ? app.student_skills : [];
+      const workspace = findWorkspace(app);
+
+      let actions = "";
+
+      if (status === "pending") {
+        actions = `
+          <button type="button" class="sbap-btn"
+            data-decision="accepted" data-id="${esc(app.id)}">
+            Terima &amp; Mulai Kolaborasi
+          </button>
+          <button type="button" class="sbap-btn reject"
+            data-decision="rejected" data-id="${esc(app.id)}">
+            Tolak Lamaran
+          </button>`;
+      } else if (status === "accepted") {
+        actions = workspace ? `
+          <a class="sbap-btn workspace"
+             href="review-workspace.html?id=${encodeURIComponent(workspace.id)}">
+            ${workspace.review_state === "submitted"
+              ? "Review Final Project"
+              : "Buka Workspace"} →
+          </a>` : `
+          <span style="font-size:12px;color:#64748b">
+            Lamaran diterima. Workspace belum tersedia.
+          </span>`;
+      } else {
+        actions = `
+          <span style="font-size:12px;color:#64748b">
+            Lamaran ini sudah ditolak.
+          </span>`;
       }
 
-      if (applicants.length === 0) {
-        container.innerHTML = `
-          <div style="text-align: center; padding: 4rem 2rem; background: #FFFFFF; border-radius: 1.5rem; border: 1.5px dashed #CBD5E1;">
-            <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">📭</div>
-            <h3 style="font-size: 1.25rem; font-weight: 800; color: #0F172A;">Belum Ada Pelamar untuk Proyek Ini</h3>
-            <p style="color: #64748B; font-size: 0.9rem; margin-top: 4px;">Mahasiswa akan segera melihat dan mengajukan lamaran ke proyek Anda.</p>
+      return `
+        <article class="sbap-card">
+          <div class="sbap-top">
+            <div class="sbap-person">
+              <div class="sbap-avatar">${esc(name.charAt(0).toUpperCase())}</div>
+              <div>
+                <h2>${esc(name)}</h2>
+                <p>${esc(university)}</p>
+              </div>
+            </div>
+            <span class="sbap-status ${status === "accepted"
+              ? "accepted" : status === "rejected" ? "rejected" : ""}">
+              ${statusLabel(status)}
+            </span>
           </div>
-        `;
+
+          <div class="sbap-section">
+            <strong>KEAHLIAN MAHASISWA</strong>
+            <div class="sbap-skills">
+              ${skills.length ? skills.map(skill =>
+                `<span class="sbap-skill">${esc(skill)}</span>`
+              ).join("") : `<span class="sbap-skill">Belum diisi</span>`}
+            </div>
+          </div>
+
+          <div class="sbap-letter">
+            <strong>Surat Pengantar &amp; Solusi</strong>
+            ${esc(app.cover_letter || "Mahasiswa belum memberikan surat pengantar.")}
+          </div>
+
+          ${app.portfolio_url ? `
+            <div class="sbap-section">
+              <a href="${esc(app.portfolio_url)}" target="_blank"
+                rel="noopener noreferrer"
+                style="color:#2563eb;font-size:13px;font-weight:700">
+                Lihat Portfolio →
+              </a>
+            </div>` : ""}
+
+          <div class="sbap-actions">${actions}</div>
+        </article>`;
+    }).join("");
+  }
+
+  async function loadApplicants(projectId) {
+    clearError();
+    currentProject = myProjects.find(p => String(p.id) === String(projectId));
+
+    if (!currentProject) {
+      applicants = [];
+      badge.textContent = "0 Pelamar";
+      showState("Pilih Proyek", "Pilih proyek untuk melihat daftar mahasiswa.");
+      return;
+    }
+
+    showState("Memuat data pelamar...", "Mengambil lamaran dari Supabase.");
+
+    try {
+      // View aplikasi asli, bukan data dummy.
+      const result = await db
+        .from("applications_with_student")
+        .select("*")
+        .eq("project_id", currentProject.id)
+        .order("created_at", { ascending: false });
+
+      if (result.error) throw result.error;
+      applicants = result.data || [];
+
+      const workspaceResult = await db
+        .from("workspaces")
+        .select("id,project_id,student_id,umkm_id,status,review_state")
+        .eq("project_id", currentProject.id)
+        .eq("umkm_id", owner.id);
+
+      if (workspaceResult.error) {
+        console.warn("[Applicants Workspaces]", workspaceResult.error);
+        workspaces = [];
+        showError("Daftar pelamar berhasil dimuat, tetapi workspace gagal dibaca: " +
+          workspaceResult.error.message);
+      } else {
+        workspaces = workspaceResult.data || [];
+      }
+
+      renderApplicants();
+    } catch (error) {
+      console.error("[SkillBridge Applicants]", error);
+      showError("Gagal memuat pelamar: " + error.message);
+      container.innerHTML = "";
+    }
+  }
+
+  async function handleDecision(id, decision) {
+    if (busy) return;
+
+    const app = applicants.find(item => String(item.id) === String(id));
+    if (!app || String(app.status).toLowerCase() !== "pending") return;
+
+    const accept = decision === "accepted";
+    const confirmed = confirm(accept
+      ? `Terima ${app.student_name || "mahasiswa"} untuk proyek ini?`
+      : `Tolak lamaran ${app.student_name || "mahasiswa"}?`);
+
+    if (!confirmed) return;
+
+    busy = true;
+
+    try {
+      const result = await window.SkillBridgeDB.updateApplicationStatus(
+        app.id, decision
+      );
+
+      if (result?.error) throw result.error;
+
+      await loadApplicants(currentProject.id);
+      if (window.toast?.success) {
+        window.toast.success(accept
+          ? "Lamaran diterima. Workspace kolaborasi dibuat jika trigger aktif."
+          : "Lamaran ditolak.");
+      }
+    } catch (error) {
+      console.error("[Applicant Decision]", error);
+      showError("Gagal memproses lamaran: " + error.message);
+    } finally {
+      busy = false;
+    }
+  }
+
+  async function init() {
+    try {
+      if (!db || !auth) throw new Error("Supabase atau Auth belum tersedia.");
+
+      await auth.ready();
+      owner = await auth.requireAuth("umkm");
+      if (!owner?.id) return;
+
+      // Hanya ambil proyek milik UMKM yang sedang login.
+      const result = await db
+        .from("projects")
+        .select("id,title,status,owner_id")
+        .eq("owner_id", owner.id)
+        .order("created_at", { ascending: false });
+
+      if (result.error) throw result.error;
+
+      myProjects = result.data || [];
+
+      if (!myProjects.length) {
+        selector.innerHTML = `<option value="">Belum ada proyek</option>`;
+        showState("Belum Ada Proyek", "Buat proyek dahulu melalui Create Project.");
         return;
       }
 
-      container.innerHTML = applicants.map((app) => {
-        const skillsBadges = (app.student_skills || []).map(s => `
-          <span class="badge" style="background: #F1F5F9; color: #334155; font-weight: 600; border-radius: 9999px; padding: 4px 10px; font-size: 0.75rem;">${s}</span>
-        `).join('');
+      const requested = new URLSearchParams(location.search)
+        .get("project_id");
 
-        const statusBadge = app.status === 'accepted' 
-          ? '<span class="badge" style="background: #ECFDF5; color: #059669; font-weight: 800; border-radius: 9999px; padding: 4px 12px; font-size: 0.8rem;">Diterima</span>'
-          : app.status === 'rejected'
-          ? '<span class="badge" style="background: #FEF2F2; color: #DC2626; font-weight: 800; border-radius: 9999px; padding: 4px 12px; font-size: 0.8rem;">Ditolak</span>'
-          : '<span class="badge" style="background: #FFFBEB; color: #D97706; font-weight: 800; border-radius: 9999px; padding: 4px 12px; font-size: 0.8rem;">Menunggu Keputusan</span>';
+      const selected = myProjects.some(p => String(p.id) === String(requested))
+        ? requested : myProjects[0].id;
 
-        return `
-          <div class="applicant-card" id="app-card-${app.id}">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
-              <div style="display: flex; gap: 1rem; align-items: center;">
-                <div style="width: 48px; height: 48px; border-radius: 50%; background: #EFF6FF; color: #2563EB; font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; justify-content: center;">
-                  ${app.student_name.charAt(0)}
-                </div>
-                <div>
-                  <h3 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 0 0 2px;">${app.student_name}</h3>
-                  <div style="font-size: 0.85rem; color: #64748B;">
-                    🎓 ${app.student_university}
-                  </div>
-                </div>
-              </div>
-              <div>${statusBadge}</div>
-            </div>
+      selector.innerHTML = myProjects.map(project => `
+        <option value="${esc(project.id)}"
+          ${String(project.id) === String(selected) ? "selected" : ""}>
+          ${esc(project.title)}
+        </option>
+      `).join("");
 
-            <div style="margin-bottom: 1rem;">
-              <div style="font-size: 0.75rem; font-weight: 800; color: #94A3B8; text-transform: uppercase; margin-bottom: 6px;">Keahlian yang Dimiliki:</div>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px;">${skillsBadges}</div>
-            </div>
+      await loadApplicants(selected);
 
-            <div style="background: #F8FAFC; padding: 1.25rem; border-radius: 1rem; margin-bottom: 1.25rem; font-size: 0.9rem; line-height: 1.6; border: 1px solid #F1F5F9;">
-              <strong style="color: #0F172A;">Surat Pengantar & Solusi:</strong>
-              <p style="color: #475569; margin: 6px 0 0;">"${app.cover_letter}"</p>
-            </div>
-
-            <!-- AI Assessment Box -->
-            <div id="ai-box-${app.id}" style="border: 1.5px solid #BFDBFE; background: #EFF6FF; border-radius: 1rem; padding: 1.25rem; margin-bottom: 1.25rem; display: none;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                <div style="font-weight: 800; font-size: 0.9rem; color: #1E40AF;">✨ Evaluasi Gemini 3.8 Flash</div>
-                <div id="ai-badge-${app.id}" style="font-size: 0.8rem; font-weight: 800; padding: 3px 10px; border-radius: 9999px; background: #2563EB; color: #FFFFFF;"></div>
-              </div>
-              <div id="ai-reason-${app.id}" style="font-size: 0.85rem; color: #1E3A8A; line-height: 1.5;"></div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; border-top: 1px solid #F1F5F9; padding-top: 1.25rem;">
-              <button onclick="evaluateApplicant('${app.id}', '${encodeURIComponent(JSON.stringify(app))}')" class="btn btn-outline" id="btn-eval-${app.id}" style="border-radius: 9999px; padding: 0.55rem 1.25rem; font-weight: 700; color: #2563EB; border-color: #BFDBFE;">
-                ⚡ Analisis Kecocokan AI
-              </button>
-
-              <div style="display: flex; gap: 0.75rem;">
-                <button onclick="handleDecision('${app.id}', 'rejected')" class="btn" style="background: transparent; color: #DC2626; border: 1px solid #FCA5A5; border-radius: 9999px; padding: 0.55rem 1.25rem; font-weight: 700;">
-                  Tolak
-                </button>
-                <button onclick="handleDecision('${app.id}', 'accepted')" class="btn btn-primary" style="border-radius: 9999px; padding: 0.55rem 1.25rem; font-weight: 700;">
-                  ✅ Terima & Mulai Kolaborasi
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+    } catch (error) {
+      console.error("[Applicants Init]", error);
+      showError("Gagal membuka halaman Applicants: " + error.message);
+      container.innerHTML = "";
     }
+  }
 
-    async function evaluateApplicant(appId, appJsonEncoded) {
-      const app = JSON.parse(decodeURIComponent(appJsonEncoded));
-      const btn = document.getElementById(`btn-eval-${appId}`);
-      btn.disabled = true;
-      btn.textContent = '⏳ Menganalisis...';
+  selector.addEventListener("change", () => {
+    loadApplicants(selector.value);
+  });
 
-      const studentProfile = {
-        name: app.student_name,
-        university: app.student_university,
-        skills: app.student_skills || [],
-        bio: app.cover_letter
-      };
+  container.addEventListener("click", event => {
+    const button = event.target.closest("[data-decision]");
+    if (!button) return;
 
-      const result = await window.SkillBridgeAI.calculateMatch(studentProfile, currentProject);
+    handleDecision(button.dataset.id, button.dataset.decision);
+  });
 
-      const aiBox = document.getElementById(`ai-box-${appId}`);
-      aiBox.style.display = 'block';
-
-      const badge = document.getElementById(`ai-badge-${appId}`);
-      badge.textContent = `🎯 Skor: ${result.match_score}% (${result.recommendation})`;
-
-      document.getElementById(`ai-reason-${appId}`).textContent = result.reasoning;
-      btn.textContent = '🔄 Analisis Ulang AI';
-      btn.disabled = false;
-      window.toast.success(`Evaluasi selesai: Skor ${result.match_score}%`);
-    }
-
-    async function handleDecision(appId, decision) {
-      await window.SkillBridgeDB.updateApplicationStatus(appId, decision);
-      if (decision === 'accepted') {
-        const projId = currentProject ? currentProject.id : 'p1';
-        if (window.SkillBridgeDB && window.SkillBridgeDB.addNotification) {
-          window.SkillBridgeDB.addNotification({
-            recipient_role: 'mahasiswa',
-            title: 'Lamaran Anda Diterima! 🎉',
-            message: `UMKM menerima lamaran Anda pada proyek ${currentProject?.title || 'Kemitraan'}. Silakan masuk ke Workspace Kolaborasi.`,
-            link: `workspace.html?id=${projId}`
-          });
-        }
-        window.toast.success('Lamaran diterima! Membuka Workspace Kolaborasi...');
-        setTimeout(() => window.location.href = `../student/workspace.html?id=${projId}`, 1000);
-      } else {
-        window.toast.info('Lamaran ditolak.');
-        loadApplicants(currentProject.id);
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', initPage);
-  </script>
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
 </body>
 </html>
